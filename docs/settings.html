@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings · ghebot docs</title>
+<meta name="description" content="ghebot documentation: Settings">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="page">
+<nav class="strip" aria-label="Site">
+<a href="../">index.page</a>
+<a href="index.html" class="on">docs.section</a>
+<a href="../#get">get.section</a>
+<span class="fill"></span>
+<a href="https://github.com/bhumitsingh/ghebot/releases/latest">download</a>
+<a href="https://github.com/bhumitsingh/ghebot">github</a>
+</nav>
+<div class="layout">
+<nav class="toc" aria-label="Docs">
+<span class="label">// docs</span>
+<a href="index.html">ghebot guide</a>
+<a href="install.html">Install</a>
+<a href="getting-started.html">Getting started</a>
+<a href="bots.html">Bots</a>
+<a href="chat-and-tools.html">Chat and tools</a>
+<a href="approvals-and-safety.html">Approvals and safety</a>
+<a href="artifacts-and-library.html">Artifacts and the library</a>
+<a href="connections.html">Connections</a>
+<a href="providers.html">Providers</a>
+<a href="settings.html" class="on" aria-current="page">Settings</a>
+<a href="privacy-and-security.html">Privacy and security</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+<a href="developers.html">Developers</a>
+</nav>
+<article>
+<span class="kicker">docs · 009</span>
+<h1 id="settings"><a class="anchor" href="#settings" aria-hidden="true">#</a>Settings</h1>
+<p>Open Settings with <strong>Ctrl+,</strong>, the <code>settings.section</code> tab, the gear button at the bottom of the sidebar, <strong>Settings</strong> in the account menu, or <strong>+ → Settings</strong> in the message box. Close it with <strong>×</strong>, <strong>Escape</strong>, or by clicking outside it.</p>
+<p>Settings has six panes:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Pane</th>
+<th>What it holds</th>
+<th>How it saves</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#general">General</a></td>
+<td>Appearance, reactions, artifacts, spelling, microphone, GPU, helper bots</td>
+<td><strong>Save</strong> button</td>
+</tr>
+<tr>
+<td><a href="#auto-review">Auto-review</a></td>
+<td>Rules for which actions ask you first</td>
+<td><strong>Save</strong> button</td>
+</tr>
+<tr>
+<td><a href="#vault">Vault</a></td>
+<td>Named secrets, kept encrypted</td>
+<td>Each secret saves on its own</td>
+</tr>
+<tr>
+<td><a href="#connections">Connections</a></td>
+<td>MCP servers</td>
+<td>Saves at once</td>
+</tr>
+<tr>
+<td><a href="#usage">Usage</a></td>
+<td>Tokens used</td>
+<td>Nothing to save</td>
+</tr>
+<tr>
+<td><a href="#model--workspace">Model &amp; workspace</a></td>
+<td>Provider, key, folder, permissions, system prompt</td>
+<td><strong>Save</strong> button</td>
+</tr>
+</tbody></table></div>
+<p>The <strong>General</strong> and <strong>Auto-review</strong> panes share one <strong>Save</strong> and <strong>Cancel</strong>. Changes in either are kept while you switch between the two, and <strong>Save</strong> saves both. <strong>Cancel</strong> closes Settings without saving them.</p>
+<p>Settings are stored in <code>~/.config/agent-desk/settings.json</code>.</p>
+<h2 id="general"><a class="anchor" href="#general" aria-hidden="true">#</a>General</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Appearance</strong></td>
+<td><strong>Follow system</strong>, <strong>Light</strong> or <strong>Dark</strong>. Follow system switches when your desktop&#39;s theme changes.</td>
+<td>Follow system</td>
+</tr>
+<tr>
+<td><strong>Emoji reactions</strong></td>
+<td>Bots react to your messages with one emoji, only when it fits. See <a href="chat-and-tools.html#emoji-reactions">Chat and tools</a>.</td>
+<td>On</td>
+</tr>
+<tr>
+<td><strong>Artifacts</strong></td>
+<td>Bots put pages, documents, diagrams and code files in a side panel, with versions. They open sealed, with no network. See <a href="artifacts-and-library.html">Artifacts and the library</a>.</td>
+<td>On</td>
+</tr>
+<tr>
+<td><strong>Check spelling while typing</strong></td>
+<td>Underlines misspelled words in the message box and fields. Applies as soon as you save.</td>
+<td>On</td>
+</tr>
+<tr>
+<td><strong>Microphone</strong></td>
+<td>The microphone for voice input. <strong>System default</strong> or a specific device. If the chosen one is unplugged, the system default is used.</td>
+<td>System default</td>
+</tr>
+<tr>
+<td><strong>Use hardware acceleration</strong></td>
+<td>Lets the graphics card draw the window. Turn it off if the window flickers or stays blank. Takes effect after a restart: after you save, Settings stays open with <strong>Restart now</strong>.</td>
+<td>On</td>
+</tr>
+<tr>
+<td><strong>Let the agent use helper bots</strong></td>
+<td>Researcher, Coder and Reviewer work on subtasks. Their actions still ask for approval. See <a href="chat-and-tools.html#helper-bots">Chat and tools</a>.</td>
+<td>On</td>
+</tr>
+</tbody></table></div>
+<h2 id="auto-review"><a class="anchor" href="#auto-review" aria-hidden="true">#</a>Auto-review</h2>
+<p>Rules that decide which actions wait for your approval. <strong>Always allow</strong> skips the prompt for a match. <strong>Ask first</strong> always prompts, and wins over an allow rule. Rules only change prompts, never what is refused. See <a href="approvals-and-safety.html#auto-review-rules">Approvals and safety</a> for how they combine.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Choices</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Action</td>
+<td><strong>Shell command</strong> or <strong>Write file</strong></td>
+</tr>
+<tr>
+<td>Match</td>
+<td>Shell command: one program, for example <code>npm</code>. Write file: a path inside the workspace, for example <code>docs/*</code> (a trailing <code>*</code> matches everything that starts with the text before it).</td>
+</tr>
+<tr>
+<td>Decision</td>
+<td><strong>Always allow</strong> or <strong>Ask first</strong></td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>Add rule</strong> adds a row. <strong>×</strong> (<strong>Remove rule</strong>) removes one.</li>
+<li>Up to 50 rules. A match can be up to 200 characters.</li>
+<li>With no rules, the pane says <strong>No rules yet. Approval prompts work as usual.</strong></li>
+</ul>
+<p>Default: no rules.</p>
+<h2 id="vault"><a class="anchor" href="#vault" aria-hidden="true">#</a>Vault</h2>
+<p>A place to keep API keys and tokens instead of in chats or files.</p>
+<ul>
+<li><strong>Add a secret:</strong> enter a <strong>Name</strong> (for example <code>GitHub token</code>) and the value, then choose <strong>Save secret</strong>.</li>
+<li><strong>Replace:</strong> choose <strong>Replace</strong> next to a secret, enter the new value, and choose <strong>Replace</strong>.</li>
+<li><strong>Delete:</strong> choose <strong>Delete</strong> and confirm. This cannot be undone.</li>
+</ul>
+<p>Saved values are never shown again. The list shows only names, the date each was updated, and dots. A blank value field does not mean the secret is empty.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Secrets</td>
+<td>100</td>
+</tr>
+<tr>
+<td>Name</td>
+<td>60 characters, unique (upper and lower case count as the same)</td>
+</tr>
+<tr>
+<td>Value</td>
+<td>4,000 characters</td>
+</tr>
+</tbody></table></div>
+<p>Secrets are stored in <code>~/.config/agent-desk/vault.json</code>, encrypted. See <a href="privacy-and-security.html#how-keys-and-tokens-are-stored">Privacy and security</a>.</p>
+<p>In this version, bots and tools cannot read Vault secrets. The Vault is storage for you. Model keys go in <strong>Model &amp; workspace</strong>, and connection tokens go in <strong>Connections</strong>.</p>
+<h2 id="connections"><a class="anchor" href="#connections" aria-hidden="true">#</a>Connections</h2>
+<p>Connect apps and tools through MCP servers. Every change saves at once, and every tool call asks you first.</p>
+<p>This pane has its own page: <a href="connections.html">Connections</a>.</p>
+<h2 id="usage"><a class="anchor" href="#usage" aria-hidden="true">#</a>Usage</h2>
+<p>Tokens used by bots and their helpers. A <em>token</em> here is the unit providers count text in, roughly a short word or part of a word. Input tokens are what ghebot sent; output tokens are what the model wrote.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Section</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Input tokens</strong>, <strong>Output tokens</strong></td>
+<td>Totals across all bots.</td>
+</tr>
+<tr>
+<td><strong>Helper bots</strong></td>
+<td>Totals for the Researcher, Coder and Reviewer.</td>
+</tr>
+<tr>
+<td><strong>Bots</strong></td>
+<td>Totals per bot, largest first, up to 20 bots. A bot&#39;s total includes its helpers.</td>
+</tr>
+</tbody></table></div>
+<p>Counts come from the model provider&#39;s reply. Providers that don&#39;t report counts show as <strong>not reported</strong>. Figures cover the chats saved on this computer, so deleting a bot removes its counts.</p>
+<h2 id="model--workspace"><a class="anchor" href="#model--workspace" aria-hidden="true">#</a>Model &amp; workspace</h2>
+<p>This pane has its own <strong>Save</strong> and <strong>Cancel</strong>. <strong>Save</strong> closes Settings.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Provider</strong></td>
+<td>The model provider. Picking one fills <strong>Base URL</strong> and <strong>Model</strong>. See <a href="providers.html">Providers</a>.</td>
+<td>NVIDIA NIM</td>
+</tr>
+<tr>
+<td><strong>Base URL</strong></td>
+<td>Where model requests go.</td>
+<td><code>https://integrate.api.nvidia.com/v1</code></td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td>The model name.</td>
+<td><code>nvidia/nemotron-3-ultra-550b-a55b</code></td>
+</tr>
+<tr>
+<td><strong>Transcription model (voice input, OpenAI-compatible servers)</strong></td>
+<td>The speech-to-text model for voice input. Blank means <code>whisper-1</code>.</td>
+<td>Blank</td>
+</tr>
+<tr>
+<td><strong>API key</strong></td>
+<td>The key for the selected provider. Shows <strong>(saved; leave blank to keep)</strong> when one is stored. Leave blank to keep it.</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>Workspace folder</strong></td>
+<td>The only folder bots may read, write and run commands in. Type a path or choose <strong>Choose…</strong>.</td>
+<td>Your home folder</td>
+</tr>
+<tr>
+<td><strong>Permission mode</strong></td>
+<td><strong>Ask before every file write and command</strong>, <strong>Auto-approve file writes in the workspace; ask for commands</strong>, or <strong>Read-only: never write files or run commands</strong>. See <a href="approvals-and-safety.html#permission-modes">Approvals and safety</a>.</td>
+<td>Ask before every file write and command</td>
+</tr>
+<tr>
+<td><strong>Extra denied commands</strong></td>
+<td>One per line: a program like <code>docker</code>, or a phrase like <code>push --force</code>. Added to the built-in denylist.</td>
+<td>Empty</td>
+</tr>
+<tr>
+<td><strong>System prompt</strong></td>
+<td>Standing instructions sent to the model at the start of every turn, for every bot.</td>
+<td>See below</td>
+</tr>
+</tbody></table></div>
+<p>The default system prompt is:</p>
+<blockquote>
+<p>You are a careful desktop assistant. Use the tools when they help. Explain what you are about to do before running a command or writing a file.</p>
+</blockquote>
+<p>The pane notes what is always blocked: sudo, su, mkfs, shutdown/reboot, rm -rf / or ~, writes to disk devices, piping downloads into a shell. The full built-in list is in <a href="approvals-and-safety.html#the-command-denylist">Approvals and safety</a>.</p>
+<p>You can also change the workspace folder from the message box: <strong>+ → Change workspace folder</strong>. That saves at once.</p>
+<h2 id="settings-outside-the-settings-window"><a class="anchor" href="#settings-outside-the-settings-window" aria-hidden="true">#</a>Settings outside the Settings window</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Click the bot&#39;s name at the top of the chat</td>
+<td>Bot name, job, answering style, remembered facts, avatar. See <a href="bots.html#name-avatar-and-identity">Bots</a>.</td>
+</tr>
+<tr>
+<td>Account menu → <strong>Edit profile</strong></td>
+<td>Your display name and avatar.</td>
+</tr>
+<tr>
+<td>Sidebar</td>
+<td>Pinning, sections, collapsed sections.</td>
+</tr>
+<tr>
+<td>Library</td>
+<td>Grid or list layout.</td>
+</tr>
+</tbody></table></div>
+
+<nav class="pager" aria-label="Pages">
+<a href="providers.html">← Providers</a>
+<a href="privacy-and-security.html">Privacy and security →</a>
+</nav>
+</article>
+</div>
+<footer><span>ghebot docs</span><span>generated from docs/guide in the ghebot repo</span></footer>
+</div>
+</body>
+</html>

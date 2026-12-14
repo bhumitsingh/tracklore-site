@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Providers · ghebot docs</title>
+<meta name="description" content="ghebot documentation: Providers">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="page">
+<nav class="strip" aria-label="Site">
+<a href="../">index.page</a>
+<a href="index.html" class="on">docs.section</a>
+<a href="../#get">get.section</a>
+<span class="fill"></span>
+<a href="https://github.com/bhumitsingh/ghebot/releases/latest">download</a>
+<a href="https://github.com/bhumitsingh/ghebot">github</a>
+</nav>
+<div class="layout">
+<nav class="toc" aria-label="Docs">
+<span class="label">// docs</span>
+<a href="index.html">ghebot guide</a>
+<a href="install.html">Install</a>
+<a href="getting-started.html">Getting started</a>
+<a href="bots.html">Bots</a>
+<a href="chat-and-tools.html">Chat and tools</a>
+<a href="approvals-and-safety.html">Approvals and safety</a>
+<a href="artifacts-and-library.html">Artifacts and the library</a>
+<a href="connections.html">Connections</a>
+<a href="providers.html" class="on" aria-current="page">Providers</a>
+<a href="settings.html">Settings</a>
+<a href="privacy-and-security.html">Privacy and security</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+<a href="developers.html">Developers</a>
+</nav>
+<article>
+<span class="kicker">docs · 008</span>
+<h1 id="providers"><a class="anchor" href="#providers" aria-hidden="true">#</a>Providers</h1>
+<p>A <em>provider</em> is the service that runs the AI model your bots use. ghebot sends each turn&#39;s messages to the provider and streams back the reply. All bots use the same provider and model.</p>
+<p>Choose the provider in the <strong>Welcome to ghebot</strong> window (see <a href="getting-started.html#add-a-model-provider-and-key">Getting started</a>) or in <strong>Settings → Model &amp; workspace</strong>.</p>
+<h2 id="the-presets"><a class="anchor" href="#the-presets" aria-hidden="true">#</a>The presets</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Base URL</th>
+<th>Default model</th>
+<th>Key</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>NVIDIA NIM (default)</td>
+<td><code>https://integrate.api.nvidia.com/v1</code></td>
+<td><code>nvidia/nemotron-3-ultra-550b-a55b</code></td>
+<td>Required</td>
+</tr>
+<tr>
+<td>Anthropic</td>
+<td><code>https://api.anthropic.com/v1</code></td>
+<td><code>claude-sonnet-5-5</code></td>
+<td>Required</td>
+</tr>
+<tr>
+<td>OpenAI-compatible</td>
+<td><code>https://api.openai.com/v1</code></td>
+<td><code>gpt-4o-mini</code></td>
+<td>Optional</td>
+</tr>
+<tr>
+<td>Google Gemini</td>
+<td><code>https://generativelanguage.googleapis.com/v1beta/openai</code></td>
+<td><code>gemini-2.5-flash</code></td>
+<td>Required</td>
+</tr>
+<tr>
+<td>Groq</td>
+<td><code>https://api.groq.com/openai/v1</code></td>
+<td><code>llama-3.3-70b-versatile</code></td>
+<td>Required</td>
+</tr>
+<tr>
+<td>OpenRouter</td>
+<td><code>https://openrouter.ai/api/v1</code></td>
+<td><code>openai/gpt-4o-mini</code></td>
+<td>Required</td>
+</tr>
+<tr>
+<td>Mistral</td>
+<td><code>https://api.mistral.ai/v1</code></td>
+<td><code>mistral-small-latest</code></td>
+<td>Required</td>
+</tr>
+<tr>
+<td>DeepSeek</td>
+<td><code>https://api.deepseek.com/v1</code></td>
+<td><code>deepseek-chat</code></td>
+<td>Required</td>
+</tr>
+<tr>
+<td>xAI (Grok API)</td>
+<td><code>https://api.x.ai/v1</code></td>
+<td><code>grok-3-mini</code></td>
+<td>Required</td>
+</tr>
+<tr>
+<td>Ollama (local)</td>
+<td><code>http://localhost:11434/v1</code></td>
+<td><code>llama3.2</code></td>
+<td>Optional</td>
+</tr>
+</tbody></table></div>
+<p>Anthropic uses its own request format. Every other preset uses the OpenAI chat-completions format, which many providers support.</p>
+<h3 id="choosing-a-preset-that-is-not-listed"><a class="anchor" href="#choosing-a-preset-that-is-not-listed" aria-hidden="true">#</a>Choosing a preset that is not listed</h3>
+<p>Use <strong>OpenAI-compatible</strong> for any server that speaks the OpenAI chat-completions format, including servers you run on your own computer. Set its <strong>Base URL</strong> to the server&#39;s address (the part before <code>/chat/completions</code>) and <strong>Model</strong> to a model the server offers. The key is optional, because a local server may not need one.</p>
+<p><strong>Ollama (local)</strong> points at Ollama running on your computer. Start Ollama and download a model first, then set <strong>Model</strong> to its name.</p>
+<h2 id="keys"><a class="anchor" href="#keys" aria-hidden="true">#</a>Keys</h2>
+<p>An <em>API key</em> is a secret string from the provider that lets ghebot use your account there. Each preset except Ollama has a <strong>Get a key ↗</strong> link in the setup window that opens the provider&#39;s key page.</p>
+<ul>
+<li>ghebot keeps one key per provider. Switching providers keeps each one&#39;s key, so you can switch back without pasting it again.</li>
+<li>In <strong>Settings → Model &amp; workspace</strong>, the <strong>API key</strong> field shows <strong>(saved; leave blank to keep)</strong> when a key is stored. Leave it blank to keep the key, or paste a new one to replace it.</li>
+<li>Keys are encrypted with your system keyring when one is available. See <a href="privacy-and-security.html#how-keys-and-tokens-are-stored">Privacy and security</a>.</li>
+<li>Every preset except <strong>OpenAI-compatible</strong> and <strong>Ollama (local)</strong> needs a key. If you send a message without one, ghebot keeps your message in the box and opens the setup window with <strong>Add an API key first</strong>.</li>
+</ul>
+<h2 id="base-url-and-model"><a class="anchor" href="#base-url-and-model" aria-hidden="true">#</a>Base URL and model</h2>
+<p>In <strong>Settings → Model &amp; workspace</strong>:</p>
+<ul>
+<li><strong>Provider</strong> picks a preset. Picking one fills <strong>Base URL</strong> and <strong>Model</strong> with the preset&#39;s values.</li>
+<li><strong>Base URL</strong> is the address requests go to. Change it to use a different server for the same format.</li>
+<li><strong>Model</strong> is the model name the provider expects. Type any model your provider offers.</li>
+</ul>
+<p>The model in use shows at the top right of the chat, after the permission mode.</p>
+<p>If you saved <code>meta/llama-3.3-70b-instruct</code> with NVIDIA NIM in an earlier version, ghebot moves you to the current default, because NVIDIA retired that model.</p>
+<h2 id="testing-a-key"><a class="anchor" href="#testing-a-key" aria-hidden="true">#</a>Testing a key</h2>
+<p>The setup window tests a key before saving it when you choose <strong>Connect</strong>:</p>
+<ul>
+<li>For NVIDIA NIM, ghebot sends a one-token chat request with your chosen model, because NIM&#39;s model list is open to anyone and cannot prove the key works.</li>
+<li>For every other preset, ghebot asks the provider for its list of models.</li>
+</ul>
+<p>The test gives up after 20 seconds. The result is one of:</p>
+<ul>
+<li><strong>You&#39;re connected</strong>: the key works and is saved.</li>
+<li><strong>Your API key was rejected</strong>: paste another key.</li>
+<li>Another error, such as <strong>Can&#39;t reach the model provider</strong>: fix the problem, or choose <strong>Save anyway</strong> to save the key without a working test.</li>
+</ul>
+<p>The setup window opens:</p>
+<ul>
+<li>after you first sign in, if no key is saved,</li>
+<li>when you send a message and the provider needs a key you have not added,</li>
+<li>when you choose <strong>Add API key</strong> on an error card in the chat.</li>
+</ul>
+<p><strong>Settings → Model &amp; workspace</strong> saves without testing.</p>
+<h2 id="voice-input"><a class="anchor" href="#voice-input" aria-hidden="true">#</a>Voice input</h2>
+<p>You can speak a message instead of typing it.</p>
+<ol>
+<li>Click the microphone button in the message box, or press <strong>Ctrl/Cmd+Shift+Space</strong>. The box says <strong>Listening…</strong>.</li>
+<li>Speak.</li>
+<li>Click the button or press the shortcut again. The box says <strong>Transcribing…</strong>, and the text is added to the message box.</li>
+<li>Check the text and press <strong>Enter</strong> to send.</li>
+</ol>
+<p>The shortcut is registered with your desktop while ghebot runs, so it works even when another window has focus.</p>
+<h3 id="what-voice-input-needs"><a class="anchor" href="#what-voice-input-needs" aria-hidden="true">#</a>What voice input needs</h3>
+<p>ghebot sends the recording to your provider&#39;s <code>/audio/transcriptions</code> address, the OpenAI format for speech-to-text. So:</p>
+<ul>
+<li>It works only with presets that use the OpenAI format, and only if that provider offers transcription. Anthropic does not, and you see <strong>The selected provider does not support transcription.</strong></li>
+<li>Set <strong>Transcription model (voice input, OpenAI-compatible servers)</strong> in <strong>Settings → Model &amp; workspace</strong> to a speech model your provider offers. If you leave it blank, ghebot asks for <code>whisper-1</code>.</li>
+<li>Pick the microphone in <strong>Settings → General → Microphone</strong>. If the chosen one is unplugged, the system default is used. If ghebot cannot use any microphone, you see <strong>Microphone access was denied.</strong></li>
+</ul>
+<p>The recording is sent to the same provider and base URL as your chats, with the same key.</p>
+
+<nav class="pager" aria-label="Pages">
+<a href="connections.html">← Connections</a>
+<a href="settings.html">Settings →</a>
+</nav>
+</article>
+</div>
+<footer><span>ghebot docs</span><span>generated from docs/guide in the ghebot repo</span></footer>
+</div>
+</body>
+</html>

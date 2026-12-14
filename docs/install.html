@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install · ghebot docs</title>
+<meta name="description" content="ghebot documentation: Install">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="page">
+<nav class="strip" aria-label="Site">
+<a href="../">index.page</a>
+<a href="index.html" class="on">docs.section</a>
+<a href="../#get">get.section</a>
+<span class="fill"></span>
+<a href="https://github.com/bhumitsingh/ghebot/releases/latest">download</a>
+<a href="https://github.com/bhumitsingh/ghebot">github</a>
+</nav>
+<div class="layout">
+<nav class="toc" aria-label="Docs">
+<span class="label">// docs</span>
+<a href="index.html">ghebot guide</a>
+<a href="install.html" class="on" aria-current="page">Install</a>
+<a href="getting-started.html">Getting started</a>
+<a href="bots.html">Bots</a>
+<a href="chat-and-tools.html">Chat and tools</a>
+<a href="approvals-and-safety.html">Approvals and safety</a>
+<a href="artifacts-and-library.html">Artifacts and the library</a>
+<a href="connections.html">Connections</a>
+<a href="providers.html">Providers</a>
+<a href="settings.html">Settings</a>
+<a href="privacy-and-security.html">Privacy and security</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+<a href="developers.html">Developers</a>
+</nav>
+<article>
+<span class="kicker">docs · 001</span>
+<h1 id="install"><a class="anchor" href="#install" aria-hidden="true">#</a>Install</h1>
+<p>ghebot is built for Linux as two packages:</p>
+<ul>
+<li>an <strong>AppImage</strong>, a single file that runs without installing, and</li>
+<li>a <strong>.deb</strong> package, for Debian, Ubuntu and other systems that use <code>apt</code>.</li>
+</ul>
+<p>Pick one. Both run the same app.</p>
+<h2 id="appimage"><a class="anchor" href="#appimage" aria-hidden="true">#</a>AppImage</h2>
+<ol>
+<li><p>Download the <code>.AppImage</code> file.</p>
+</li>
+<li><p>Make it executable:</p>
+<pre><code class="language-bash">chmod +x ghebot-*.AppImage
+</code></pre>
+</li>
+<li><p>Run it:</p>
+<pre><code class="language-bash">./ghebot-*.AppImage
+</code></pre>
+</li>
+</ol>
+<h3 id="if-the-appimage-does-not-start-libfuse2"><a class="anchor" href="#if-the-appimage-does-not-start-libfuse2" aria-hidden="true">#</a>If the AppImage does not start: libfuse2</h3>
+<p>AppImages need the FUSE 2 library (<code>libfuse2</code>) to mount themselves. If it is missing, the AppImage stops with an error about FUSE.</p>
+<p>You can either install it:</p>
+<pre><code class="language-bash">sudo apt install libfuse2
+</code></pre>
+<p>or run the AppImage without FUSE. This unpacks it to a temporary folder each time it starts:</p>
+<pre><code class="language-bash">./ghebot-*.AppImage --appimage-extract-and-run
+</code></pre>
+<h2 id="deb-package"><a class="anchor" href="#deb-package" aria-hidden="true">#</a>.deb package</h2>
+<p>Install it with <code>apt</code>, which also pulls in anything it depends on:</p>
+<pre><code class="language-bash">sudo apt install ./ghebot_*.deb
+</code></pre>
+<p>ghebot then appears in your applications menu under Utility.</p>
+<h2 id="first-launch"><a class="anchor" href="#first-launch" aria-hidden="true">#</a>First launch</h2>
+<ol>
+<li>ghebot opens on a sign-in screen. Choose <strong>New here? Create an account</strong>, enter an email and a password of at least 8 characters, and choose <strong>Create account</strong>. The account is kept on your computer. See <a href="getting-started.html#create-an-account-and-sign-in">Getting started</a>.</li>
+<li>If no model provider key is saved yet, a <strong>Welcome to ghebot</strong> window asks you to connect a provider. You can choose <strong>Skip for now</strong> and do it later. See <a href="getting-started.html#add-a-model-provider-and-key">Getting started</a>.</li>
+<li>ghebot makes an empty bot and opens its chat.</li>
+</ol>
+<p>The window has no system title bar. ghebot draws its own minimise, maximise and close buttons at the top right. Double-click the empty part of the top strip to maximise or restore the window.</p>
+<h2 id="where-your-data-lives"><a class="anchor" href="#where-your-data-lives" aria-hidden="true">#</a>Where your data lives</h2>
+<p>ghebot keeps everything in one folder:</p>
+<pre><code>~/.config/agent-desk
+</code></pre>
+<p>The folder keeps the name <code>agent-desk</code> from the app&#39;s earlier name. Moving it would make saved keys unreadable, because the OS keyring entry that protects them is tied to this location.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>settings.json</code></td>
+<td>Your settings. API keys and connection tokens are stored encrypted (see <a href="privacy-and-security.html">Privacy and security</a>).</td>
+</tr>
+<tr>
+<td><code>conversations.json</code></td>
+<td>Every bot and its chat, including artifacts and tool results.</td>
+</tr>
+<tr>
+<td><code>sections.json</code></td>
+<td>Your sidebar sections.</td>
+</tr>
+<tr>
+<td><code>vault.json</code></td>
+<td>Secrets saved in the Vault, encrypted.</td>
+</tr>
+<tr>
+<td><code>session.json</code></td>
+<td>Who is signed in. The session token is encrypted.</td>
+</tr>
+<tr>
+<td><code>accounts.sqlite</code></td>
+<td>Accounts for the built-in sign-in server: emails and password hashes.</td>
+</tr>
+</tbody></table></div>
+<p>ghebot writes its JSON files so that only your user account can read them.</p>
+<p>The app also keeps a few view preferences (which sidebar sections are collapsed, the library layout, when you last opened each artifact) in the browser storage inside the same folder.</p>
+<h2 id="uninstall"><a class="anchor" href="#uninstall" aria-hidden="true">#</a>Uninstall</h2>
+<p><strong>AppImage:</strong> delete the <code>.AppImage</code> file.</p>
+<p><strong>.deb package:</strong></p>
+<pre><code class="language-bash">sudo apt remove ghebot
+</code></pre>
+<p>Neither removes your data. To remove your bots, chats, settings, keys and accounts as well, delete the data folder:</p>
+<pre><code class="language-bash">rm -rf ~/.config/agent-desk
+</code></pre>
+<p>This cannot be undone.</p>
+
+<nav class="pager" aria-label="Pages">
+<a href="index.html">← ghebot guide</a>
+<a href="getting-started.html">Getting started →</a>
+</nav>
+</article>
+</div>
+<footer><span>ghebot docs</span><span>generated from docs/guide in the ghebot repo</span></footer>
+</div>
+</body>
+</html>

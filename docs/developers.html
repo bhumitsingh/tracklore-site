@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developers · ghebot docs</title>
+<meta name="description" content="ghebot documentation: Developers">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="page">
+<nav class="strip" aria-label="Site">
+<a href="../">index.page</a>
+<a href="index.html" class="on">docs.section</a>
+<a href="../#get">get.section</a>
+<span class="fill"></span>
+<a href="https://github.com/bhumitsingh/ghebot/releases/latest">download</a>
+<a href="https://github.com/bhumitsingh/ghebot">github</a>
+</nav>
+<div class="layout">
+<nav class="toc" aria-label="Docs">
+<span class="label">// docs</span>
+<a href="index.html">ghebot guide</a>
+<a href="install.html">Install</a>
+<a href="getting-started.html">Getting started</a>
+<a href="bots.html">Bots</a>
+<a href="chat-and-tools.html">Chat and tools</a>
+<a href="approvals-and-safety.html">Approvals and safety</a>
+<a href="artifacts-and-library.html">Artifacts and the library</a>
+<a href="connections.html">Connections</a>
+<a href="providers.html">Providers</a>
+<a href="settings.html">Settings</a>
+<a href="privacy-and-security.html">Privacy and security</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+<a href="developers.html" class="on" aria-current="page">Developers</a>
+</nav>
+<article>
+<span class="kicker">docs · 012</span>
+<h1 id="developers"><a class="anchor" href="#developers" aria-hidden="true">#</a>Developers</h1>
+<p>This page is for people building ghebot from source or changing it. ghebot is an Electron app written in TypeScript, with a React interface, built with electron-vite.</p>
+<h2 id="building-from-source"><a class="anchor" href="#building-from-source" aria-hidden="true">#</a>Building from source</h2>
+<p>You need Node.js 24 or newer and npm.</p>
+<pre><code class="language-bash">npm install          # install dependencies
+npm run dev          # run the app with hot reload
+</code></pre>
+<p>Other commands:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>npm run build</code></td>
+<td>Builds production bundles into <code>out/</code>.</td>
+</tr>
+<tr>
+<td><code>npm start</code></td>
+<td>Runs the built app from <code>out/</code> (electron-vite preview).</td>
+</tr>
+<tr>
+<td><code>npm run typecheck</code></td>
+<td>Type-checks everything (<code>tsc -p tsconfig.json --noEmit</code>). <code>npx tsc --noEmit -p .</code> does the same.</td>
+</tr>
+<tr>
+<td><code>npm test</code> or <code>npx vitest run</code></td>
+<td>Runs the unit tests once.</td>
+</tr>
+<tr>
+<td><code>npm run dist:linux</code></td>
+<td>Builds, then packages the Linux AppImage and .deb into <code>dist/</code> with electron-builder.</td>
+</tr>
+<tr>
+<td><code>npm run server</code></td>
+<td>Runs the sign-in server on its own, outside the app.</td>
+</tr>
+</tbody></table></div>
+<h3 id="running-the-sign-in-server-on-its-own"><a class="anchor" href="#running-the-sign-in-server-on-its-own" aria-hidden="true">#</a>Running the sign-in server on its own</h3>
+<p><code>npm run server</code> starts the same server the app runs internally (<code>server/cli.ts</code>). Environment variables:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>HOST</code></td>
+<td><code>127.0.0.1</code></td>
+</tr>
+<tr>
+<td><code>PORT</code></td>
+<td><code>8787</code></td>
+</tr>
+<tr>
+<td><code>ACCOUNTS_DB</code></td>
+<td><code>server/data/accounts.sqlite</code> in the current folder</td>
+</tr>
+</tbody></table></div>
+<p>If this server holds port 8787 when the app starts, the app uses it instead of starting its own. Its accounts then come from <code>ACCOUNTS_DB</code>, not from the app&#39;s <code>~/.config/agent-desk/accounts.sqlite</code>. <code>server/data/</code> is ignored by git.</p>
+<p>To point the app at any other server, set <code>GHEBOT_SERVER</code>, for example <code>GHEBOT_SERVER=http://127.0.0.1:9000 npm run dev</code>. The app then does not start its own.</p>
+<p>The server&#39;s routes are <code>POST /signup</code>, <code>POST /signin</code>, <code>POST /signout</code> and <code>GET /me</code>, JSON in and out.</p>
+<h2 id="project-layout"><a class="anchor" href="#project-layout" aria-hidden="true">#</a>Project layout</h2>
+<pre><code>src/
+  shared/      Types, constants and pure logic shared by every process. No Node or DOM APIs.
+  main/        The Electron main process.
+    index.ts       App start-up, IPC handlers, the turn entry point (sendMessage).
+    agent.ts       The turn loop: stream, run tools under the policy, repeat (12 steps max).
+    store.ts       Settings, conversations and sections, saved as JSON in userData.
+    secrets.ts     Encryption with Electron safeStorage.
+    vault.ts       The Vault store.
+    auth.ts        The sign-in client and the stored session.
+    signin-server.ts  Starts the sign-in server inside the app.
+    usage.ts       Token totals for the Usage pane.
+    exec-host.ts, exec-worker.ts  The utility process that runs shell commands.
+    tools/         Agent tools, and policy.ts, which decides run / ask / refuse.
+    agents/        Helper bots: presets, the delegate tool, and the helper runner.
+    providers/     Model backends behind one streaming interface.
+    mcp/           The MCP client (stdio and HTTP) and the connection manager.
+    artifacts/     The sealed artifact viewer: document.ts builds pages, viewer.ts serves them.
+  preload/     index.ts: the only bridge to the renderer, exposed as window.agent.
+  renderer/    The React interface. App.tsx holds the app state; components/ holds the views.
+server/        The sign-in server: main.ts (HTTP), accounts.ts (SQLite, scrypt), cli.ts (npm run server).
+test/          Vitest unit tests, and fixtures/.
+resources/     The app icon.
+build/         Packaging resources for electron-builder.
+</code></pre>
+<p>The renderer runs with <code>contextIsolation</code>, <code>sandbox</code> and no Node integration. It can only reach the main process through <code>window.agent</code>.</p>
+<p>The app sets Electron&#39;s <code>userData</code> path to <code>~/.config/agent-desk</code> (in <code>src/main/index.ts</code>) so data saved under the earlier name stays readable.</p>
+<h2 id="the-ipc-surface"><a class="anchor" href="#the-ipc-surface" aria-hidden="true">#</a>The IPC surface</h2>
+<p>The contract is the <code>AgentApi</code> interface in <code>src/shared/api.ts</code>. <code>src/preload/index.ts</code> implements each method with one IPC channel, and <code>src/main/index.ts</code> handles each channel. To add a call, change all three.</p>
+<h3 id="requests-renderer-to-main"><a class="anchor" href="#requests-renderer-to-main" aria-hidden="true">#</a>Requests (renderer to main)</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Channel</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>listConversations()</code></td>
+<td><code>conversations:list</code></td>
+<td>Bot summaries for the sidebar and hive.</td>
+</tr>
+<tr>
+<td><code>getConversation(id)</code></td>
+<td><code>conversations:get</code></td>
+<td>One bot with its messages.</td>
+</tr>
+<tr>
+<td><code>createConversation()</code></td>
+<td><code>conversations:create</code></td>
+<td>A new, empty bot.</td>
+</tr>
+<tr>
+<td><code>deleteConversation(id)</code></td>
+<td><code>conversations:delete</code></td>
+<td>Deletes a bot, stops its turn and drops its grants.</td>
+</tr>
+<tr>
+<td><code>updateConversation(id, patch)</code></td>
+<td><code>conversations:update</code></td>
+<td>Name, avatar, identity, pin, section or hive slot.</td>
+</tr>
+<tr>
+<td><code>listSections()</code></td>
+<td><code>sections:list</code></td>
+<td>Sidebar sections.</td>
+</tr>
+<tr>
+<td><code>createSection(name)</code></td>
+<td><code>sections:create</code></td>
+<td>Makes a section.</td>
+</tr>
+<tr>
+<td><code>renameSection(id, name)</code></td>
+<td><code>sections:rename</code></td>
+<td>A blank name keeps the current one.</td>
+</tr>
+<tr>
+<td><code>deleteSection(id)</code></td>
+<td><code>sections:delete</code></td>
+<td>Its bots move out of it.</td>
+</tr>
+<tr>
+<td><code>sendMessage(conversationId, text)</code></td>
+<td><code>chat:send</code></td>
+<td>Starts a turn. Returns at once; progress arrives as events.</td>
+</tr>
+<tr>
+<td><code>stopGeneration(conversationId)</code></td>
+<td><code>chat:stop</code></td>
+<td>Aborts the turn.</td>
+</tr>
+<tr>
+<td><code>respondToApproval(id, decision)</code></td>
+<td><code>approval:respond</code></td>
+<td><code>once</code>, <code>session</code> or <code>deny</code>. Anything else counts as deny.</td>
+</tr>
+<tr>
+<td><code>getSettings()</code></td>
+<td><code>settings:get</code></td>
+<td>Settings without secrets (<code>hasApiKey</code>, <code>hasToken</code> flags).</td>
+</tr>
+<tr>
+<td><code>updateSettings(update)</code></td>
+<td><code>settings:update</code></td>
+<td>Saves a partial update.</td>
+</tr>
+<tr>
+<td><code>saveConnections(list)</code></td>
+<td><code>connections:save</code></td>
+<td>Replaces the connection list and restarts what changed.</td>
+</tr>
+<tr>
+<td><code>getConnectionStates()</code></td>
+<td><code>connections:states</code></td>
+<td>Each connection&#39;s state.</td>
+</tr>
+<tr>
+<td><code>getProviderPresets()</code></td>
+<td><code>providers:presets</code></td>
+<td>The preset list.</td>
+</tr>
+<tr>
+<td><code>testConnection(candidate)</code></td>
+<td><code>providers:test</code></td>
+<td>Checks a key without saving it.</td>
+</tr>
+<tr>
+<td><code>transcribe(audio, mimeType)</code></td>
+<td><code>voice:transcribe</code></td>
+<td>Speech to text through the provider.</td>
+</tr>
+<tr>
+<td><code>pickWorkspace()</code></td>
+<td><code>workspace:pick</code></td>
+<td>Folder picker.</td>
+</tr>
+<tr>
+<td><code>listVault()</code> / <code>saveVaultEntry()</code> / <code>deleteVaultEntry()</code></td>
+<td><code>vault:list</code> / <code>vault:save</code> / <code>vault:delete</code></td>
+<td>Vault names and dates only; values never come back.</td>
+</tr>
+<tr>
+<td><code>getUsage()</code></td>
+<td><code>usage:get</code></td>
+<td>Token totals.</td>
+</tr>
+<tr>
+<td><code>getAuthState()</code> / <code>signIn()</code> / <code>signUp()</code> / <code>signOut()</code></td>
+<td><code>auth:state</code> / <code>auth:signin</code> / <code>auth:signup</code> / <code>auth:signout</code></td>
+<td>Sign-in. The token never leaves main.</td>
+</tr>
+<tr>
+<td><code>listLibrary()</code></td>
+<td><code>artifacts:library</code></td>
+<td>Every artifact from every bot.</td>
+</tr>
+<tr>
+<td><code>viewArtifact(input)</code></td>
+<td><code>artifacts:view</code></td>
+<td>Renders a version and returns its sealed address.</td>
+</tr>
+<tr>
+<td><code>openArtifactWindow(input)</code></td>
+<td><code>artifacts:window</code></td>
+<td>Opens a version in its own window.</td>
+</tr>
+<tr>
+<td><code>saveArtifact(input)</code></td>
+<td><code>artifacts:save</code></td>
+<td>Save dialog, then writes the file.</td>
+</tr>
+<tr>
+<td><code>getAppInfo()</code></td>
+<td><code>app:info</code></td>
+<td>Platform and OS user name.</td>
+</tr>
+<tr>
+<td><code>restartApp()</code></td>
+<td><code>app:restart</code></td>
+<td>Relaunches the app.</td>
+</tr>
+<tr>
+<td><code>windowControl(action)</code></td>
+<td><code>window:control</code></td>
+<td>Minimise, maximise or close.</td>
+</tr>
+</tbody></table></div>
+<h3 id="events-main-to-renderer"><a class="anchor" href="#events-main-to-renderer" aria-hidden="true">#</a>Events (main to renderer)</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Subscribe with</th>
+<th>Channel</th>
+<th>Carries</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>onEvent(listener)</code></td>
+<td><code>agent:event</code></td>
+<td><code>AgentEvent</code> (<code>src/shared/types.ts</code>): <code>text</code>, <code>message</code>, <code>error</code>, <code>delegation-start</code>, <code>delegation-event</code>, <code>delegation-end</code>, <code>conversation</code>, <code>reaction</code>, <code>done</code>.</td>
+</tr>
+<tr>
+<td><code>onApprovalRequest(listener)</code></td>
+<td><code>approval:request</code></td>
+<td>An <code>ApprovalRequest</code> waiting for <code>respondToApproval</code>.</td>
+</tr>
+<tr>
+<td><code>onVoiceToggle(listener)</code></td>
+<td><code>voice:toggle</code></td>
+<td>The global voice shortcut fired.</td>
+</tr>
+</tbody></table></div>
+<p><code>chat:send</code> refuses when nobody is signed in, when the text is empty, or when that bot already has a turn running.</p>
+<h2 id="how-a-turn-runs"><a class="anchor" href="#how-a-turn-runs" aria-hidden="true">#</a>How a turn runs</h2>
+<p><code>sendMessage</code> in <code>src/main/index.ts</code> builds the turn: it loads settings, adds the bot&#39;s identity and feature prompts to the system prompt, and assembles the tool list from <code>ALL_TOOLS</code>, the running connections&#39; tools, and the per-chat tools (<code>update_identity</code>, and <code>delegate</code>, <code>react</code> and <code>artifact</code> when their settings are on). It then calls <code>runTurn</code> in <code>src/main/agent.ts</code>.</p>
+<p><code>runLoop</code> streams from the provider, records the assistant message, and runs each tool call through <code>executeToolCall</code>. That function looks the tool up in the agent&#39;s own list, calls <code>decide()</code> from <code>src/main/tools/policy.ts</code>, asks for approval if needed, runs the tool, and turns any failure into an error result the model can read. Helpers reuse <code>runLoop</code> through <code>runBot</code> in <code>src/main/agents/run-bot.ts</code>.</p>
+<h2 id="adding-a-tool"><a class="anchor" href="#adding-a-tool" aria-hidden="true">#</a>Adding a tool</h2>
+<p>A tool is an <code>AgentTool</code> (<code>src/main/tools/types.ts</code>):</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>spec</code></td>
+<td><code>name</code>, <code>description</code> and JSON Schema <code>parameters</code>, sent to the model.</td>
+</tr>
+<tr>
+<td><code>requiresApproval</code></td>
+<td><code>false</code> runs without the policy. <code>true</code> sends every call through <code>decide()</code>.</td>
+</tr>
+<tr>
+<td><code>describe(args, ctx)</code></td>
+<td>The <code>summary</code> and <code>detail</code> shown in the approval prompt.</td>
+</tr>
+<tr>
+<td><code>run(args, ctx)</code></td>
+<td>Does the work. Return a string, or a <code>ToolOutput</code> with <code>content</code>, and optionally <code>isError</code>, <code>undo</code> (a <code>ConversationPatch</code> for the Undo button) or <code>delegation</code>. Throw to report a failure.</td>
+</tr>
+</tbody></table></div>
+<p><code>ctx</code> gives you the <code>workspace</code>, an abort <code>signal</code>, <code>exec</code> for shell commands (runs in the utility process), and the <code>callId</code>.</p>
+<p>Steps:</p>
+<ol>
+<li>Write the tool in <code>src/main/tools/</code>. Resolve every path with <code>resolveInWorkspace()</code> from <code>paths.ts</code>, which rejects paths outside the workspace.</li>
+<li>Register it:<ul>
+<li>a tool every chat gets: add it to <code>ALL_TOOLS</code> in <code>src/main/tools/index.ts</code>;</li>
+<li>a tool bound to one chat or a setting: create it in <code>sendMessage</code> in <code>src/main/index.ts</code>.</li>
+</ul>
+</li>
+<li>Decide how the policy treats it, in <code>src/main/tools/policy.ts</code> and <code>src/main/agent.ts</code>:<ul>
+<li>With <code>requiresApproval: true</code> and no special case, <code>decide()</code> asks, and offers <strong>Allow all <code>&lt;tool&gt;</code> calls in this chat</strong>.</li>
+<li>Add it to <code>MUTATING_TOOLS</code> if read-only mode should refuse it.</li>
+<li>Add it to <code>UNTRUSTED_RESULT_TOOLS</code> in <code>agent.ts</code> if its result carries outside text (file contents, pages, command output).</li>
+</ul>
+</li>
+<li>Helpers: helpers get a tool only if it is in their <code>tools</code> list in <code>src/main/agents/presets.ts</code>. Add it to <code>LEAD_ONLY_TOOLS</code> in <code>run-bot.ts</code> if helpers must never have it.</li>
+<li>If the tool needs its own card in the chat, add a case in <code>ChatView.tsx</code>. Otherwise it shows as a generic <code>ToolCard</code>.</li>
+<li>Add tests in <code>test/</code>.</li>
+</ol>
+<p>Connection tools are built in <code>src/main/mcp/manager.ts</code>. They are named <code>mcp_&lt;connection&gt;_&lt;tool&gt;</code>, and <code>isExternalTool()</code> in <code>src/shared/connections.ts</code> spots them by that prefix for the policy and the untrusted-content check.</p>
+<h2 id="adding-a-provider"><a class="anchor" href="#adding-a-provider" aria-hidden="true">#</a>Adding a provider</h2>
+<p>Most OpenAI-compatible servers need no code: add a preset to <code>PROVIDER_PRESETS</code> in <code>src/shared/providers.ts</code> with its base URL, default model, <code>wire: &#39;openai&#39;</code> and a <code>keyUrl</code>. Set <code>keyOptional</code> for servers that may need no key.</p>
+<p>For a new wire format, implement <code>ModelProvider</code> from <code>src/main/providers/types.ts</code> (a <code>stream</code> method that yields <code>text</code>, <code>tool_call</code> and <code>usage</code> events, and optionally <code>transcribe</code>), then select it in <code>createProvider</code> in <code>src/main/providers/registry.ts</code>.</p>
+<h2 id="tests"><a class="anchor" href="#tests" aria-hidden="true">#</a>Tests</h2>
+<p>Tests live in <code>test/</code> and run with Vitest (<code>npx vitest run</code>). There is one file per area:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Files</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Agent loop and delegation</td>
+<td><code>agent.test.ts</code>, <code>delegation.test.ts</code></td>
+</tr>
+<tr>
+<td>Permission policy</td>
+<td><code>policy.test.ts</code>, <code>readonly.test.ts</code>, <code>approvals-route.test.ts</code></td>
+</tr>
+<tr>
+<td>Tools</td>
+<td><code>paths.test.ts</code>, <code>shell.test.ts</code>, <code>identity.test.ts</code>, <code>reactions.test.ts</code></td>
+</tr>
+<tr>
+<td>Artifacts</td>
+<td><code>artifacts.test.ts</code></td>
+</tr>
+<tr>
+<td>Providers and errors</td>
+<td><code>providers.test.ts</code>, <code>provider-presets.test.ts</code>, <code>errors.test.ts</code></td>
+</tr>
+<tr>
+<td>Connections (MCP)</td>
+<td><code>mcp.test.ts</code>, <code>connection-icons.test.ts</code>; <code>fixtures/echo-mcp-server.mjs</code> is a small MCP server used by the tests</td>
+</tr>
+<tr>
+<td>Storage and settings</td>
+<td><code>store.test.ts</code>, <code>settings-features.test.ts</code>, <code>sections.test.ts</code>, <code>hub.test.ts</code>, <code>avatar.test.ts</code>, <code>preview.test.ts</code></td>
+</tr>
+<tr>
+<td>Sign-in</td>
+<td><code>auth-server.test.ts</code>, <code>auth-client.test.ts</code>, <code>signin-server.test.ts</code></td>
+</tr>
+</tbody></table></div>
+<p><code>tsconfig.json</code> includes <code>src</code>, <code>test</code> and <code>server</code>, so <code>npm run typecheck</code> checks the tests too.</p>
+
+<nav class="pager" aria-label="Pages">
+<a href="troubleshooting.html">← Troubleshooting</a>
+<span></span>
+</nav>
+</article>
+</div>
+<footer><span>ghebot docs</span><span>generated from docs/guide in the ghebot repo</span></footer>
+</div>
+</body>
+</html>
