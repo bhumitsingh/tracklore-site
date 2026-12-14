@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting · ghebot docs</title>
+<meta name="description" content="ghebot documentation: Troubleshooting">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="page">
+<nav class="strip" aria-label="Site">
+<a href="../">index.page</a>
+<a href="index.html" class="on">docs.section</a>
+<a href="../#get">get.section</a>
+<span class="fill"></span>
+<a href="https://github.com/bhumitsingh/ghebot/releases/latest">download</a>
+<a href="https://github.com/bhumitsingh/ghebot">github</a>
+</nav>
+<div class="layout">
+<nav class="toc" aria-label="Docs">
+<span class="label">// docs</span>
+<a href="index.html">ghebot guide</a>
+<a href="install.html">Install</a>
+<a href="getting-started.html">Getting started</a>
+<a href="bots.html">Bots</a>
+<a href="chat-and-tools.html">Chat and tools</a>
+<a href="approvals-and-safety.html">Approvals and safety</a>
+<a href="artifacts-and-library.html">Artifacts and the library</a>
+<a href="connections.html">Connections</a>
+<a href="providers.html">Providers</a>
+<a href="settings.html">Settings</a>
+<a href="privacy-and-security.html">Privacy and security</a>
+<a href="troubleshooting.html" class="on" aria-current="page">Troubleshooting</a>
+<a href="developers.html">Developers</a>
+</nav>
+<article>
+<span class="kicker">docs · 011</span>
+<h1 id="troubleshooting"><a class="anchor" href="#troubleshooting" aria-hidden="true">#</a>Troubleshooting</h1>
+<p>Each section names what you see, why it happens, and what to do.</p>
+<h2 id="the-appimage-does-not-start"><a class="anchor" href="#the-appimage-does-not-start" aria-hidden="true">#</a>The AppImage does not start</h2>
+<p><strong>What you see:</strong> running the AppImage fails with a message about FUSE.</p>
+<p><strong>Why:</strong> AppImages need the FUSE 2 library, <code>libfuse2</code>, and some newer systems do not install it.</p>
+<p><strong>What to do:</strong> install it with <code>sudo apt install libfuse2</code>, or run the AppImage without FUSE:</p>
+<pre><code class="language-bash">./ghebot-*.AppImage --appimage-extract-and-run
+</code></pre>
+<p>Also check that the file is executable: <code>chmod +x ghebot-*.AppImage</code>. See <a href="install.html#appimage">Install</a>.</p>
+<h2 id="the-window-flickers-or-stays-blank"><a class="anchor" href="#the-window-flickers-or-stays-blank" aria-hidden="true">#</a>The window flickers or stays blank</h2>
+<p><strong>What to do:</strong> open <strong>Settings → General</strong>, turn off <strong>Use hardware acceleration</strong>, choose <strong>Save</strong>, then <strong>Restart now</strong>.</p>
+<p>If you cannot see Settings at all, close ghebot, open <code>~/.config/agent-desk/settings.json</code> in a text editor, set <code>&quot;hardwareAcceleration&quot;: false</code> inside <code>&quot;general&quot;</code>, and start ghebot again.</p>
+<h2 id="cannot-reach-the-sign-in-server"><a class="anchor" href="#cannot-reach-the-sign-in-server" aria-hidden="true">#</a>Cannot reach the sign-in server</h2>
+<p><strong>What you see:</strong> on the sign-in screen, <strong>Cannot reach the sign-in server at <a href="http://127.0.0.1:8787" rel="noopener">http://127.0.0.1:8787</a>. Restart ghebot to start it again.</strong></p>
+<p><strong>Why:</strong> ghebot runs its sign-in server on port 8787. If another program already uses that port, ghebot cannot start its server. If the program on the port is another copy of ghebot (or <code>npm run server</code>), ghebot uses it instead; anything else causes this error.</p>
+<p><strong>What to do:</strong></p>
+<ol>
+<li>Quit ghebot and start it again.</li>
+<li>If that does not help, find what is using port 8787, for example with <code>ss -ltnp | grep 8787</code>, and stop it.</li>
+</ol>
+<p>If you set <code>GHEBOT_SERVER</code> to point at another server, the message ends with <strong>Check that it is running.</strong> Make sure that server is running and the address is right. The sign-in screen shows the address in use after <strong>Server:</strong>.</p>
+<h3 id="other-sign-in-messages"><a class="anchor" href="#other-sign-in-messages" aria-hidden="true">#</a>Other sign-in messages</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Email or password is wrong.</strong></td>
+<td>Check both. Emails are not case-sensitive.</td>
+</tr>
+<tr>
+<td><strong>An account with that email already exists.</strong></td>
+<td>Choose <strong>Have an account? Sign in</strong>.</td>
+</tr>
+<tr>
+<td><strong>Enter a valid email address.</strong></td>
+<td>Use a full address, such as <code>name@example.com</code>.</td>
+</tr>
+<tr>
+<td><strong>The password must be at least 8 characters.</strong></td>
+<td>Use a longer password.</td>
+</tr>
+<tr>
+<td><strong>Too many attempts. Try again in a few minutes.</strong></td>
+<td>Wait up to 15 minutes.</td>
+</tr>
+</tbody></table></div>
+<p>There is no password reset. Accounts are stored in <code>~/.config/agent-desk/accounts.sqlite</code>.</p>
+<h2 id="model-errors-in-the-chat"><a class="anchor" href="#model-errors-in-the-chat" aria-hidden="true">#</a>Model errors in the chat</h2>
+<p>When a turn fails, the chat shows an error card. <strong>Show details</strong> reveals the provider&#39;s own message. <strong>Try again</strong> sends your last message again.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Card title</th>
+<th>Likely cause</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Add an API key to start chatting</strong></td>
+<td>No key is saved for this provider.</td>
+<td>Choose <strong>Add API key</strong> and paste one. See <a href="providers.html#keys">Providers</a>.</td>
+</tr>
+<tr>
+<td><strong>Your API key was rejected</strong></td>
+<td>The provider answered 401 or 403: the key is wrong, expired, or not allowed to use this model.</td>
+<td>Choose <strong>Add API key</strong> and paste a new key, or pick another provider.</td>
+</tr>
+<tr>
+<td><strong>Too many requests</strong></td>
+<td>The provider answered 429: you hit a rate limit or quota.</td>
+<td>Wait a moment, then <strong>Try again</strong>. Check your plan with the provider.</td>
+</tr>
+<tr>
+<td><strong>This model has been retired</strong></td>
+<td>The provider no longer offers the model.</td>
+<td>Set a current model in <strong>Settings → Model &amp; workspace</strong>.</td>
+</tr>
+<tr>
+<td><strong>That model wasn&#39;t found</strong></td>
+<td>The model name or base URL is wrong (404).</td>
+<td>Check <strong>Model</strong> and <strong>Base URL</strong> in <strong>Settings → Model &amp; workspace</strong>.</td>
+</tr>
+<tr>
+<td><strong>The model rejected the request</strong></td>
+<td>The provider could not process the request (400, 413 or 422), for example because the chat is too long or the model does not support tools.</td>
+<td>Read the details. Try a shorter message, a new bot, or another model.</td>
+</tr>
+<tr>
+<td><strong>The provider is having trouble</strong></td>
+<td>The provider had a server error (5xx).</td>
+<td>Try again in a moment.</td>
+</tr>
+<tr>
+<td><strong>Can&#39;t reach the model provider</strong></td>
+<td>A network error: no connection, a wrong base URL, or the server is down.</td>
+<td>Check your internet connection and the <strong>Base URL</strong>. For a local server such as Ollama, make sure it is running.</td>
+</tr>
+<tr>
+<td><strong>Something went wrong</strong></td>
+<td>Anything else.</td>
+<td>Read the details.</td>
+</tr>
+</tbody></table></div>
+<p>The <strong>Open settings</strong> button on some cards opens Settings on the <strong>General</strong> pane. The model options are on the <strong>Model &amp; workspace</strong> pane.</p>
+<h2 id="stopped-after-12-tool-steps-without-a-final-answer"><a class="anchor" href="#stopped-after-12-tool-steps-without-a-final-answer" aria-hidden="true">#</a>&quot;Stopped after 12 tool steps without a final answer.&quot;</h2>
+<p><strong>Why:</strong> a turn allows at most 12 model replies that ask for tools.</p>
+<p><strong>What to do:</strong> ask the bot to continue, or break the task into smaller steps. For long investigations, helper bots can take part of the work. See <a href="chat-and-tools.html#helper-bots">Chat and tools</a>.</p>
+<h2 id="this-chat-is-already-running-stop-it-first"><a class="anchor" href="#this-chat-is-already-running-stop-it-first" aria-hidden="true">#</a>&quot;This chat is already running. Stop it first.&quot;</h2>
+<p>A bot handles one turn at a time. Wait for it to finish, or choose <strong>Stop</strong>, then send again. Other bots are not affected.</p>
+<h2 id="a-bot-keeps-asking-for-approval-or-is-refused"><a class="anchor" href="#a-bot-keeps-asking-for-approval-or-is-refused" aria-hidden="true">#</a>A bot keeps asking for approval, or is refused</h2>
+<ul>
+<li><strong>&quot;The workspace is in read-only mode.&quot;</strong> Writes, commands and connection tools are refused in read-only mode. Change <strong>Permission mode</strong> in <strong>Settings → Model &amp; workspace</strong>.</li>
+<li><strong><code>&quot;…&quot; is on the denylist.</code></strong>, <strong><code>Blocked: …</code></strong> or <strong><code>Contains the denied phrase &quot;…&quot;</code></strong>: the command matched the built-in denylist or your <strong>Extra denied commands</strong>. Built-in entries cannot be turned off.</li>
+<li><strong>&quot;Only read-only commands are allowed for this agent: …&quot;</strong>: the Reviewer helper tried a command that is not on its read-only list.</li>
+<li><strong><code>Path &quot;…&quot; is outside the workspace.</code></strong>: the file or folder is outside the workspace folder. Change the workspace, or move the files.</li>
+<li>To stop being asked about a program or folder, use <strong>Allow … in this chat</strong> or an <strong>Always allow</strong> rule in <strong>Settings → Auto-review</strong>. Connection tools always ask.</li>
+</ul>
+<p>See <a href="approvals-and-safety.html">Approvals and safety</a>.</p>
+<h2 id="a-connection-will-not-start"><a class="anchor" href="#a-connection-will-not-start" aria-hidden="true">#</a>A connection will not start</h2>
+<p>The connection&#39;s status line in <strong>Settings → Connections</strong> shows the error.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Why</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>&quot;npx&quot; was not found. Install it, or make sure it is on your PATH.</strong> (or <code>&quot;uvx&quot;</code>, or your own command)</td>
+<td>The program that starts the server is not installed, or ghebot cannot find it.</td>
+<td>Install Node.js (for <code>npx</code>) or uv (for <code>uvx</code>). Make sure it is on the <code>PATH</code> ghebot starts with.</td>
+</tr>
+<tr>
+<td><strong>The server did not start in time.</strong></td>
+<td>The server did not finish starting within 90 seconds. The first start of an <code>npx</code> or <code>uvx</code> server downloads it, which can be slow.</td>
+<td>Switch the connection off and on to try again.</td>
+</tr>
+<tr>
+<td><strong>The server stopped (exit n).</strong> followed by the server&#39;s last error output</td>
+<td>The server program exited.</td>
+<td>Read its error output. Common causes are a missing or wrong folder, or a wrong argument. Remove the connection and add it again with the right values.</td>
+</tr>
+<tr>
+<td><strong>The server answered 401.</strong> (or another number)</td>
+<td>An HTTP server refused the request. 401 or 403 usually means a missing or wrong token.</td>
+<td>Type a new token in the connection&#39;s <strong>Token</strong> field.</td>
+</tr>
+<tr>
+<td><strong>initialize timed out.</strong> or <strong>…: no reply from the server.</strong></td>
+<td>The server did not answer.</td>
+<td>Check the address and that the server is up.</td>
+</tr>
+</tbody></table></div>
+<p>A connection tool call that takes longer than 30 seconds fails, and the bot sees the error.</p>
+<p>If you hit <strong>Up to 10 connections.</strong>, remove one you do not use.</p>
+<h2 id="voice-input-does-not-work"><a class="anchor" href="#voice-input-does-not-work" aria-hidden="true">#</a>Voice input does not work</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>The selected provider does not support transcription.</strong></td>
+<td>Anthropic has no transcription. Use a provider with an OpenAI-compatible <code>/audio/transcriptions</code> address.</td>
+</tr>
+<tr>
+<td><strong>Microphone access was denied.</strong></td>
+<td>Check that a microphone is connected and allowed. Pick it in <strong>Settings → General → Microphone</strong>.</td>
+</tr>
+<tr>
+<td>An error from the provider</td>
+<td>Set <strong>Transcription model</strong> in <strong>Settings → Model &amp; workspace</strong> to a speech model your provider offers.</td>
+</tr>
+</tbody></table></div>
+<p>See <a href="providers.html#voice-input">Providers</a>.</p>
+<h2 id="artifacts"><a class="anchor" href="#artifacts" aria-hidden="true">#</a>Artifacts</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>This artifact view has expired. Open it again.</strong></td>
+<td>Open the artifact again from its card in the chat or from the library.</td>
+</tr>
+<tr>
+<td>A page looks broken or empty</td>
+<td>The viewer blocks all network access, so pages cannot load scripts, styles, fonts or images from the internet. Ask the bot to put everything inline.</td>
+</tr>
+<tr>
+<td><strong>Not saved:</strong> on an artifact card</td>
+<td>The bot&#39;s save failed, for example because an edit did not match. The bot is told the reason and usually tries again.</td>
+</tr>
+<tr>
+<td>Bots answer in the chat instead of making artifacts</td>
+<td>Check that <strong>Settings → General → Artifacts</strong> is on.</td>
+</tr>
+</tbody></table></div>
+<h2 id="where-to-look-for-more"><a class="anchor" href="#where-to-look-for-more" aria-hidden="true">#</a>Where to look for more</h2>
+<p>The account menu&#39;s <strong>Support</strong> item lists the shortcuts and where data is stored. The data folder is <code>~/.config/agent-desk</code>. See <a href="install.html#where-your-data-lives">Install</a>.</p>
+
+<nav class="pager" aria-label="Pages">
+<a href="privacy-and-security.html">← Privacy and security</a>
+<a href="developers.html">Developers →</a>
+</nav>
+</article>
+</div>
+<footer><span>ghebot docs</span><span>generated from docs/guide in the ghebot repo</span></footer>
+</div>
+</body>
+</html>

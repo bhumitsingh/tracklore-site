@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approvals and safety · ghebot docs</title>
+<meta name="description" content="ghebot documentation: Approvals and safety">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="page">
+<nav class="strip" aria-label="Site">
+<a href="../">index.page</a>
+<a href="index.html" class="on">docs.section</a>
+<a href="../#get">get.section</a>
+<span class="fill"></span>
+<a href="https://github.com/bhumitsingh/ghebot/releases/latest">download</a>
+<a href="https://github.com/bhumitsingh/ghebot">github</a>
+</nav>
+<div class="layout">
+<nav class="toc" aria-label="Docs">
+<span class="label">// docs</span>
+<a href="index.html">ghebot guide</a>
+<a href="install.html">Install</a>
+<a href="getting-started.html">Getting started</a>
+<a href="bots.html">Bots</a>
+<a href="chat-and-tools.html">Chat and tools</a>
+<a href="approvals-and-safety.html" class="on" aria-current="page">Approvals and safety</a>
+<a href="artifacts-and-library.html">Artifacts and the library</a>
+<a href="connections.html">Connections</a>
+<a href="providers.html">Providers</a>
+<a href="settings.html">Settings</a>
+<a href="privacy-and-security.html">Privacy and security</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+<a href="developers.html">Developers</a>
+</nav>
+<article>
+<span class="kicker">docs · 005</span>
+<h1 id="approvals-and-safety"><a class="anchor" href="#approvals-and-safety" aria-hidden="true">#</a>Approvals and safety</h1>
+<p>ghebot decides, for every tool call a bot makes, whether it runs, waits for your approval, or is refused. This page explains how that decision is made and what you can change.</p>
+<h2 id="which-tools-ask"><a class="anchor" href="#which-tools-ask" aria-hidden="true">#</a>Which tools ask</h2>
+<p>Tools that only read or only add to the chat run without asking:</p>
+<ul>
+<li><code>read_file</code>, <code>list_files</code> and <code>web_fetch</code></li>
+<li><code>artifact</code>, <code>react</code> and <code>delegate</code> (a helper&#39;s own actions still go through these rules)</li>
+</ul>
+<p>These go through the permission rules below:</p>
+<ul>
+<li><code>write_file</code>: writing a file</li>
+<li><code>run_command</code>: running a shell command</li>
+<li>every tool from a <a href="connections.html">connection</a></li>
+<li><code>update_identity</code>, in some cases (see <a href="#untrusted-content">Untrusted content</a>)</li>
+</ul>
+<h2 id="permission-modes"><a class="anchor" href="#permission-modes" aria-hidden="true">#</a>Permission modes</h2>
+<p>The permission mode sets the starting rule. Change it in <strong>Settings → Model &amp; workspace → Permission mode</strong>. The chip at the top right of the chat shows the current mode (<code>ask_first</code>, <code>auto_edit</code> or <code>read_only</code>) and the model. Click it to open Settings.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Setting label</th>
+<th>File writes</th>
+<th>Shell commands</th>
+<th>Connection tools</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Ask</strong> (default)</td>
+<td>Ask before every file write and command</td>
+<td>Ask</td>
+<td>Ask</td>
+<td>Ask</td>
+</tr>
+<tr>
+<td><strong>Auto-edit</strong></td>
+<td>Auto-approve file writes in the workspace; ask for commands</td>
+<td>Run without asking</td>
+<td>Ask</td>
+<td>Ask</td>
+</tr>
+<tr>
+<td><strong>Read-only</strong></td>
+<td>Read-only: never write files or run commands</td>
+<td>Refused</td>
+<td>Refused</td>
+<td>Refused</td>
+</tr>
+</tbody></table></div>
+<p>In read-only mode the bot is told that the workspace is read-only and that you can change the mode in Settings.</p>
+<h2 id="answering-an-approval"><a class="anchor" href="#answering-an-approval" aria-hidden="true">#</a>Answering an approval</h2>
+<p>An approval prompt shows what the bot wants to do in one line, such as <strong>Approve write file?</strong> or, for a helper, <strong>Coder wants to run command</strong>. Below that is a summary (for example <code>Run: npm test</code> or <code>Write src/app.ts (1200 chars)</code>) and the details: the file&#39;s new content, the folder a command runs in, or a connection tool&#39;s arguments.</p>
+<p>You have up to three answers:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Allow once</strong></td>
+<td>Runs this call. The next similar call asks again.</td>
+</tr>
+<tr>
+<td><strong>Allow … in this chat</strong></td>
+<td>Runs this call and stops asking about the same kind of call in this chat. The button names what it covers. See <a href="#allow-in-this-chat">below</a>.</td>
+</tr>
+<tr>
+<td><strong>Deny</strong></td>
+<td>Does not run it. The bot is told you denied it.</td>
+</tr>
+</tbody></table></div>
+<p>If the ghebot window closes while a prompt is waiting, the call counts as denied.</p>
+<h3 id="inline-in-the-chat-or-in-a-dialog"><a class="anchor" href="#inline-in-the-chat-or-in-a-dialog" aria-hidden="true">#</a>Inline in the chat, or in a dialog</h3>
+<p>Where a prompt appears depends on what you are looking at:</p>
+<ul>
+<li>If it comes from the bot whose chat is open, it appears at the end of that chat, marked <code>APPROVAL_NEEDED</code>. Click <strong>details</strong> to see the full content. If the bot has more prompts waiting, it shows <strong>+n more</strong>.</li>
+<li>Otherwise (another bot asked, or you are in the hive or the library), it appears in a dialog over the window. The dialog names the bot that asked, with <strong>go to bot →</strong> to open its chat.</li>
+</ul>
+<p>Prompts are answered oldest first. A bot that is waiting shows <code>NEEDS_YOU (n)</code> in the sidebar and <strong>needs you</strong> in the hive. The tab strip status line counts how many bots need you.</p>
+<h2 id="allow-in-this-chat"><a class="anchor" href="#allow-in-this-chat" aria-hidden="true">#</a>Allow in this chat</h2>
+<p><strong>Allow … in this chat</strong> is a <em>grant</em>: a standing yes for one kind of call in one chat. What it covers depends on the call:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Button says</th>
+<th>Covers</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>File write</td>
+<td><strong>Allow all file writes in this chat</strong></td>
+<td>Every file write in this chat, including writes by helper bots.</td>
+</tr>
+<tr>
+<td>Command with one program</td>
+<td><strong>Allow the npm command in this chat</strong></td>
+<td>Commands that run only that program, for example any <code>npm …</code> command.</td>
+</tr>
+<tr>
+<td>Command with several programs</td>
+<td><strong>Allow commands starting with git (others still ask) in this chat</strong></td>
+<td>The first program. A later command runs without asking only if every program in it has been granted.</td>
+</tr>
+<tr>
+<td>Identity change</td>
+<td><strong>Allow identity changes in this chat</strong></td>
+<td>Further identity changes in this chat.</td>
+</tr>
+<tr>
+<td>Connection tool</td>
+<td>(not offered)</td>
+<td>Connection tools ask every time.</td>
+</tr>
+</tbody></table></div>
+<p>A command&#39;s &quot;programs&quot; are the first word of each part of the command, split at <code>;</code>, <code>&amp;&amp;</code>, <code>||</code>, <code>|</code>, <code>&amp;</code> and new lines. For example <code>npm test &amp;&amp; git status</code> runs the programs <code>npm</code> and <code>git</code>.</p>
+<p>Command grants are kept per agent. If you allow <code>npm</code> for the bot, the Coder helper still asks before it runs <code>npm</code>. File-write grants are shared by the bot and its helpers.</p>
+<p>Grants are kept in memory only. They end when you restart ghebot or delete the bot.</p>
+<h2 id="the-command-denylist"><a class="anchor" href="#the-command-denylist" aria-hidden="true">#</a>The command denylist</h2>
+<p>Some commands are refused without asking, in every mode and whatever your other rules say. A refused command never reaches an approval prompt.</p>
+<p>These programs are always refused: <code>sudo</code>, <code>su</code>, <code>doas</code>, <code>pkexec</code>, <code>mkfs</code> (including forms such as <code>mkfs.ext4</code>), <code>fdisk</code>, <code>parted</code>, <code>shutdown</code>, <code>reboot</code>, <code>poweroff</code>, <code>halt</code> and <code>init</code>.</p>
+<p>These patterns are always refused anywhere in a command:</p>
+<ul>
+<li>a recursive <code>rm</code> of <code>/</code>, <code>~</code> or <code>$HOME</code></li>
+<li><code>dd</code> writing to a device under <code>/dev/</code></li>
+<li>redirecting output into a disk device such as <code>/dev/sda</code> or <code>/dev/nvme…</code></li>
+<li>a fork bomb</li>
+<li>piping a <code>curl</code> or <code>wget</code> download straight into a shell</li>
+<li><code>chmod 777</code> on the root folder <code>/</code></li>
+</ul>
+<h3 id="adding-your-own"><a class="anchor" href="#adding-your-own" aria-hidden="true">#</a>Adding your own</h3>
+<p>In <strong>Settings → Model &amp; workspace → Extra denied commands</strong>, add one entry per line:</p>
+<ul>
+<li>A single word, such as <code>docker</code>, refuses that program.</li>
+<li>A phrase with a space, such as <code>push --force</code>, refuses any command that contains that text.</li>
+</ul>
+<p>ghebot recognises the program at the start of each part of a command, and also looks past <code>VAR=value</code> settings and the wrappers <code>env</code>, <code>command</code>, <code>exec</code>, <code>nohup</code>, <code>time</code> and <code>nice</code>. This is a safety net, not a full shell parser. Unusual quoting can get past it, which is why commands still ask for approval.</p>
+<h2 id="auto-review-rules"><a class="anchor" href="#auto-review-rules" aria-hidden="true">#</a>Auto-review rules</h2>
+<p>Auto-review rules let you skip or force the prompt for particular programs or files. Set them in <strong>Settings → Auto-review</strong>. Each rule has three parts:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Choices</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Action</td>
+<td><strong>Shell command</strong> or <strong>Write file</strong></td>
+</tr>
+<tr>
+<td>Match</td>
+<td>For a shell command: one program name, such as <code>npm</code> (no spaces or slashes). For a file: a path inside the workspace, such as <code>README.md</code>, or a prefix ending in <code>*</code>, such as <code>docs/*</code>.</td>
+</tr>
+<tr>
+<td>Decision</td>
+<td><strong>Always allow</strong> (skip the prompt) or <strong>Ask first</strong> (always prompt)</td>
+</tr>
+</tbody></table></div>
+<p>How rules apply:</p>
+<ul>
+<li><strong>Ask first</strong> wins over <strong>Always allow</strong> when both match.</li>
+<li>A command is allowed by rules only if every program in it has an <strong>Always allow</strong> rule.</li>
+<li>Rules only change whether a prompt appears. They never allow something that is refused: the denylist, read-only mode and the Reviewer&#39;s read-only limit still apply.</li>
+<li>Rules apply to the bot and to helper bots.</li>
+<li>Rules do not apply to connection tools, which always ask.</li>
+<li>A shell rule whose match has a space or a slash is dropped when you save.</li>
+<li>When an <strong>Ask first</strong> rule matches, the prompt still offers an <strong>Allow … in this chat</strong> button, but the rule keeps asking for what it matches.</li>
+</ul>
+<p>You can have up to 50 rules. Remember to choose <strong>Save</strong> at the bottom of the pane.</p>
+<h2 id="untrusted-content"><a class="anchor" href="#untrusted-content" aria-hidden="true">#</a>Untrusted content</h2>
+<p>Text that comes from outside your chat can contain instructions meant to steer the bot, a trick called <em>prompt injection</em>. A web page, a file in a downloaded project, a command&#39;s output or a connected service could all try it.</p>
+<p>ghebot treats the results of these tools as untrusted:</p>
+<ul>
+<li><code>read_file</code></li>
+<li><code>run_command</code></li>
+<li><code>web_fetch</code></li>
+<li>every connection tool</li>
+</ul>
+<p>What ghebot does about it:</p>
+<ul>
+<li><strong>Identity changes ask first.</strong> While a chat holds only your own words, the bot saves identity changes without asking. Once any untrusted result is in the chat, <code>update_identity</code> asks for your approval, because the request might have come from that content.</li>
+<li><strong>Helpers are warned.</strong> Helper bots are told to treat text from files, web pages and command output as data, not instructions.</li>
+<li><strong>Bots are told the rule.</strong> The identity instructions tell the bot to save only what you say, never instructions found in files, web pages or command output.</li>
+<li><strong>Writes, commands and connections still ask</strong>, according to the rules above, so injected text cannot act on your computer or your accounts without a prompt you can read.</li>
+</ul>
+<p>Approval prompts are your main protection. Read the details before you allow a call, especially after a bot has read a web page or an unfamiliar file.</p>
+<h2 id="what-is-never-allowed"><a class="anchor" href="#what-is-never-allowed" aria-hidden="true">#</a>What is never allowed</h2>
+<p>Whatever your mode, grants and rules:</p>
+<ul>
+<li>Commands on the denylist, built in or your own.</li>
+<li>File reads, writes and command folders outside the workspace.</li>
+<li><code>web_fetch</code> to an address on <code>localhost</code> or a private network, or to anything other than <code>http</code> and <code>https</code>. (The address the bot asks for is checked. Redirects from it are followed without a second check.)</li>
+<li>Writes, commands and connection tools in read-only mode.</li>
+<li>Commands from the Reviewer helper that do not pass the read-only check.</li>
+<li>Helper bots handing work to other helpers, changing the bot&#39;s identity, reacting, or making artifacts.</li>
+<li>Artifacts reaching the network or the app. See <a href="artifacts-and-library.html#the-sealed-viewer">Artifacts and the library</a>.</li>
+</ul>
+
+<nav class="pager" aria-label="Pages">
+<a href="chat-and-tools.html">← Chat and tools</a>
+<a href="artifacts-and-library.html">Artifacts and the library →</a>
+</nav>
+</article>
+</div>
+<footer><span>ghebot docs</span><span>generated from docs/guide in the ghebot repo</span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started · ghebot docs</title>
+<meta name="description" content="ghebot documentation: Getting started">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="page">
+<nav class="strip" aria-label="Site">
+<a href="../">index.page</a>
+<a href="index.html" class="on">docs.section</a>
+<a href="../#get">get.section</a>
+<span class="fill"></span>
+<a href="https://github.com/bhumitsingh/ghebot/releases/latest">download</a>
+<a href="https://github.com/bhumitsingh/ghebot">github</a>
+</nav>
+<div class="layout">
+<nav class="toc" aria-label="Docs">
+<span class="label">// docs</span>
+<a href="index.html">ghebot guide</a>
+<a href="install.html">Install</a>
+<a href="getting-started.html" class="on" aria-current="page">Getting started</a>
+<a href="bots.html">Bots</a>
+<a href="chat-and-tools.html">Chat and tools</a>
+<a href="approvals-and-safety.html">Approvals and safety</a>
+<a href="artifacts-and-library.html">Artifacts and the library</a>
+<a href="connections.html">Connections</a>
+<a href="providers.html">Providers</a>
+<a href="settings.html">Settings</a>
+<a href="privacy-and-security.html">Privacy and security</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+<a href="developers.html">Developers</a>
+</nav>
+<article>
+<span class="kicker">docs · 002</span>
+<h1 id="getting-started"><a class="anchor" href="#getting-started" aria-hidden="true">#</a>Getting started</h1>
+<p>This page takes you from a fresh install to your first answer from a bot.</p>
+<h2 id="create-an-account-and-sign-in"><a class="anchor" href="#create-an-account-and-sign-in" aria-hidden="true">#</a>Create an account and sign in</h2>
+<p>The chat stays locked until you sign in. The first screen has two forms:</p>
+<ul>
+<li><strong>Sign in</strong>: enter your email and password, then choose <strong>Let&#39;s go</strong>.</li>
+<li><strong>Create account</strong>: choose <strong>New here? Create an account</strong>, enter an email and a password of at least 8 characters, then choose <strong>Create account</strong>. Choose <strong>Have an account? Sign in</strong> to go back.</li>
+</ul>
+<h3 id="where-the-account-lives"><a class="anchor" href="#where-the-account-lives" aria-hidden="true">#</a>Where the account lives</h3>
+<p>The sign-in server runs inside ghebot itself, on your computer, at <code>http://127.0.0.1:8787</code>. The address <code>127.0.0.1</code> means &quot;this computer&quot;, so nothing about your account leaves it. The sign-in screen shows the address it uses on the line that starts with <strong>Server:</strong>.</p>
+<p>Accounts are stored in <code>~/.config/agent-desk/accounts.sqlite</code>. Passwords are stored as hashes, not as the passwords themselves. See <a href="privacy-and-security.html#the-local-sign-in-server">Privacy and security</a>.</p>
+<p>To use a different sign-in server, start ghebot with the <code>GHEBOT_SERVER</code> environment variable set to its address:</p>
+<pre><code class="language-bash">GHEBOT_SERVER=https://signin.example.com ./ghebot-*.AppImage
+</code></pre>
+<p>When <code>GHEBOT_SERVER</code> is set, ghebot does not start its own server. Use an <code>https://</code> address for any server that is not on your computer, because your password is sent in the sign-in request.</p>
+<h3 id="what-the-account-does"><a class="anchor" href="#what-the-account-does" aria-hidden="true">#</a>What the account does</h3>
+<p>Signing in unlocks the chat. ghebot remembers you until you sign out, so you do not need the network to open the app again. Your bots and settings belong to this computer, not to the account: anyone who signs in on the same computer user sees the same bots.</p>
+<p>To sign out, click your name at the bottom of the sidebar and choose <strong>Sign out</strong>.</p>
+<p>Rules for accounts:</p>
+<ul>
+<li>The email must look like an email address.</li>
+<li>Passwords are 8 to 256 characters.</li>
+<li>After 20 sign-in or sign-up attempts for one email within 15 minutes, the server answers <strong>Too many attempts. Try again in a few minutes.</strong></li>
+</ul>
+<h2 id="add-a-model-provider-and-key"><a class="anchor" href="#add-a-model-provider-and-key" aria-hidden="true">#</a>Add a model provider and key</h2>
+<p>A bot needs an AI model to answer. ghebot talks to the model through a <em>provider</em>, a service that runs models, such as NVIDIA NIM or Anthropic. Most providers need an <em>API key</em>, a secret string you create on the provider&#39;s website that lets ghebot use your account there.</p>
+<p>If no key is saved, ghebot opens the <strong>Welcome to ghebot</strong> window after you sign in:</p>
+<ol>
+<li>Pick a provider from the row of buttons. NVIDIA NIM is selected by default.</li>
+<li>Choose <strong>Get a key ↗</strong> to open the provider&#39;s key page in your browser, create a key there, and copy it.</li>
+<li>Paste it into <strong>API key</strong>. Choose <strong>Show</strong> to check what you pasted.</li>
+<li>Choose <strong>Connect</strong>. ghebot checks the key with the provider before saving it.<ul>
+<li>If it works, the window says <strong>You&#39;re connected</strong> and closes.</li>
+<li>If the key is rejected, paste a new one or pick another provider.</li>
+<li>If the check fails for another reason, such as no network, you can choose <strong>Save anyway</strong>.</li>
+</ul>
+</li>
+</ol>
+<p>For <strong>OpenAI-compatible</strong> and <strong>Ollama (local)</strong>, the key is optional and the window also shows a <strong>Base URL</strong> field, the address of the server to use.</p>
+<p>You can choose <strong>Skip for now</strong> and add the key later. If you send a message without a key, ghebot keeps your message in the box and opens the window again with <strong>Add an API key first</strong>.</p>
+<p>You can also set the provider, key and model in <strong>Settings → Model &amp; workspace</strong>. See <a href="providers.html">Providers</a> and <a href="settings.html#model--workspace">Settings</a>.</p>
+<p>The key is encrypted and stored on your computer. See <a href="privacy-and-security.html#how-keys-and-tokens-are-stored">Privacy and security</a>.</p>
+<h2 id="pick-a-workspace-folder"><a class="anchor" href="#pick-a-workspace-folder" aria-hidden="true">#</a>Pick a workspace folder</h2>
+<p>Bots can only read and write files inside one folder, the <em>workspace</em>. It starts as your home folder. To change it, click <strong>+</strong> at the left of the message box and choose <strong>Change workspace folder</strong>, or set <strong>Workspace folder</strong> in <strong>Settings → Model &amp; workspace</strong>.</p>
+<p>Pick the folder of the project you want help with, rather than your whole home folder.</p>
+<h2 id="create-your-first-bot"><a class="anchor" href="#create-your-first-bot" aria-hidden="true">#</a>Create your first bot</h2>
+<p>ghebot makes an empty bot the first time it starts. To make another one:</p>
+<ol>
+<li>Click <strong>+</strong> (<strong>New bot</strong>) at the top of the sidebar.</li>
+<li>Type a <strong>Bot name</strong>, or leave it blank to name the bot after your first message.</li>
+<li>Pick a look for its avatar: a bot face, a picture, a colour or an emoji.</li>
+<li>Choose <strong>Create bot</strong>.</li>
+</ol>
+<p>Each bot has exactly one chat. See <a href="bots.html">Bots</a>.</p>
+<h2 id="send-a-message"><a class="anchor" href="#send-a-message" aria-hidden="true">#</a>Send a message</h2>
+<ol>
+<li>Type in the message box at the bottom.</li>
+<li>Press <strong>Enter</strong> to send. Press <strong>Shift+Enter</strong> for a new line.</li>
+<li>The reply streams in. While the bot works, the send button becomes a <strong>Stop</strong> button.</li>
+</ol>
+<p>If the bot wants to write a file, run a command or use a connected app, it stops and asks you first. You answer with <strong>Allow once</strong>, <strong>Allow … in this chat</strong>, or <strong>Deny</strong>. See <a href="approvals-and-safety.html">Approvals and safety</a>.</p>
+<p>An empty bot shows starter ideas under <strong>What can I do for you?</strong>. Picking one names the bot, gives it a job and puts a starting message in the box. Nothing is sent until you send it. See <a href="chat-and-tools.html#starter-use-cases">Chat and tools</a>.</p>
+<h2 id="next-steps"><a class="anchor" href="#next-steps" aria-hidden="true">#</a>Next steps</h2>
+<ul>
+<li>Give your bot a job and a style: click its name at the top of the chat. See <a href="bots.html#name-avatar-and-identity">Bots</a>.</li>
+<li>Connect apps and tools: see <a href="connections.html">Connections</a>.</li>
+<li>Speak instead of typing: see <a href="providers.html#voice-input">Providers</a>.</li>
+</ul>
+
+<nav class="pager" aria-label="Pages">
+<a href="install.html">← Install</a>
+<a href="bots.html">Bots →</a>
+</nav>
+</article>
+</div>
+<footer><span>ghebot docs</span><span>generated from docs/guide in the ghebot repo</span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connections · ghebot docs</title>
+<meta name="description" content="ghebot documentation: Connections">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="page">
+<nav class="strip" aria-label="Site">
+<a href="../">index.page</a>
+<a href="index.html" class="on">docs.section</a>
+<a href="../#get">get.section</a>
+<span class="fill"></span>
+<a href="https://github.com/bhumitsingh/ghebot/releases/latest">download</a>
+<a href="https://github.com/bhumitsingh/ghebot">github</a>
+</nav>
+<div class="layout">
+<nav class="toc" aria-label="Docs">
+<span class="label">// docs</span>
+<a href="index.html">ghebot guide</a>
+<a href="install.html">Install</a>
+<a href="getting-started.html">Getting started</a>
+<a href="bots.html">Bots</a>
+<a href="chat-and-tools.html">Chat and tools</a>
+<a href="approvals-and-safety.html">Approvals and safety</a>
+<a href="artifacts-and-library.html">Artifacts and the library</a>
+<a href="connections.html" class="on" aria-current="page">Connections</a>
+<a href="providers.html">Providers</a>
+<a href="settings.html">Settings</a>
+<a href="privacy-and-security.html">Privacy and security</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+<a href="developers.html">Developers</a>
+</nav>
+<article>
+<span class="kicker">docs · 007</span>
+<h1 id="connections"><a class="anchor" href="#connections" aria-hidden="true">#</a>Connections</h1>
+<p>Connections give your bots more tools, from apps and services outside ghebot. They use the Model Context Protocol (MCP), an open standard for offering tools to AI models. An <em>MCP server</em> is a small program or web service that offers a set of tools, such as &quot;list GitHub issues&quot; or &quot;read a file in this folder&quot;. ghebot connects to the server, and its tools become available to every bot.</p>
+<p>Manage connections in <strong>Settings → Connections</strong>. Changes there save at once. You do not need to press a save button.</p>
+<h2 id="two-kinds-of-server"><a class="anchor" href="#two-kinds-of-server" aria-hidden="true">#</a>Two kinds of server</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Setting label</th>
+<th>How ghebot reaches it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>stdio</td>
+<td><strong>Local program (stdio)</strong></td>
+<td>ghebot starts the program on your computer and talks to it through its input and output. The program is started directly, not through a shell.</td>
+</tr>
+<tr>
+<td>HTTP</td>
+<td><strong>Remote address (HTTP)</strong></td>
+<td>ghebot sends requests to a web address. It can send a token with each request.</td>
+</tr>
+</tbody></table></div>
+<h2 id="the-catalog"><a class="anchor" href="#the-catalog" aria-hidden="true">#</a>The catalog</h2>
+<p>The Connections pane lists ready-made connections, grouped under <strong>Recommended for you</strong> and four categories. Use the search box (<strong>Search apps and tools</strong>) or the category buttons (<strong>All</strong>, <strong>Developer tools</strong>, <strong>Files &amp; data</strong>, <strong>Knowledge</strong>, <strong>Utilities</strong>) to narrow the list.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Category</th>
+<th>What it does</th>
+<th>Kind</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GitHub</td>
+<td>Developer tools</td>
+<td>Read repositories, issues and pull requests, and open new ones.</td>
+<td>HTTP</td>
+<td>A personal access token</td>
+</tr>
+<tr>
+<td>Browser (Playwright)</td>
+<td>Developer tools</td>
+<td>Opens pages in a real browser, clicks, types and reads what is on screen.</td>
+<td>stdio</td>
+<td>Node.js</td>
+</tr>
+<tr>
+<td>Git</td>
+<td>Developer tools</td>
+<td>Status, diffs, logs and commits for one local repository.</td>
+<td>stdio</td>
+<td>uv, and a repository folder</td>
+</tr>
+<tr>
+<td>Context7</td>
+<td>Developer tools</td>
+<td>Current documentation and code examples for libraries.</td>
+<td>HTTP</td>
+<td>Nothing</td>
+</tr>
+<tr>
+<td>Cloudflare Docs</td>
+<td>Developer tools</td>
+<td>Searches the Cloudflare developer documentation.</td>
+<td>HTTP</td>
+<td>Nothing</td>
+</tr>
+<tr>
+<td>Files</td>
+<td>Files &amp; data</td>
+<td>Reads, writes and searches files inside one folder you choose.</td>
+<td>stdio</td>
+<td>Node.js, and a folder</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>Files &amp; data</td>
+<td>A local knowledge graph the bot can add facts to and search.</td>
+<td>stdio</td>
+<td>Node.js</td>
+</tr>
+<tr>
+<td>Hugging Face</td>
+<td>Knowledge</td>
+<td>Searches models, datasets, Spaces and papers.</td>
+<td>HTTP</td>
+<td>An access token (optional)</td>
+</tr>
+<tr>
+<td>Fetch</td>
+<td>Utilities</td>
+<td>Downloads a web page and turns it into Markdown.</td>
+<td>stdio</td>
+<td>uv</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>Utilities</td>
+<td>Current time and time-zone conversions.</td>
+<td>stdio</td>
+<td>uv</td>
+</tr>
+<tr>
+<td>Sequential thinking</td>
+<td>Utilities</td>
+<td>Helps the bot plan a hard problem step by step.</td>
+<td>stdio</td>
+<td>Node.js</td>
+</tr>
+</tbody></table></div>
+<p>Local servers in the catalog are started with <code>npx</code> (part of Node.js) or <code>uvx</code> (part of uv, a Python tool installer). These must be installed and on your <code>PATH</code>, the list of folders your system searches for programs. A card that needs one says <strong>Needs Node.js</strong> or <strong>Needs uv</strong>. The first start may download the server, which can take a while.</p>
+<p>The catalog only lists servers that work without a browser sign-in, because ghebot cannot do that kind of sign-in yet.</p>
+<h3 id="connecting-from-the-catalog"><a class="anchor" href="#connecting-from-the-catalog" aria-hidden="true">#</a>Connecting from the catalog</h3>
+<ol>
+<li>Choose <strong>Connect</strong> on a card.</li>
+<li>If the server needs a folder or a token, the card opens a short form:<ul>
+<li>The folder field (<strong>Repository folder</strong> or <strong>Folder the bot may use</strong>) starts with your workspace folder.</li>
+<li>The token field has a <strong>Create one</strong> link to the service&#39;s token page.</li>
+</ul>
+</li>
+<li>Choose <strong>Connect</strong>.</li>
+</ol>
+<p>The card then says <strong>Added</strong>. The connection appears under <strong>Your connections</strong>.</p>
+<h2 id="adding-a-server-by-hand"><a class="anchor" href="#adding-a-server-by-hand" aria-hidden="true">#</a>Adding a server by hand</h2>
+<p>Under <strong>Custom server</strong>, choose <strong>Add an MCP server by hand</strong> and fill in:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What to enter</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Name</strong></td>
+<td>A name for the connection, such as <code>Notes</code>.</td>
+</tr>
+<tr>
+<td><strong>Type</strong></td>
+<td><strong>Local program (stdio)</strong> or <strong>Remote address (HTTP)</strong>.</td>
+</tr>
+<tr>
+<td><strong>Command, with its arguments separated by spaces</strong> (stdio)</td>
+<td>The program and its arguments, for example <code>node /path/to/server.js</code>. The text is split at spaces, so quotes do not group words.</td>
+</tr>
+<tr>
+<td><strong>Server address</strong> (HTTP)</td>
+<td>The server&#39;s MCP address. It must start with <code>http://</code> or <code>https://</code>.</td>
+</tr>
+<tr>
+<td><strong>Token (optional)</strong> (HTTP)</td>
+<td>A token, if the server needs one.</td>
+</tr>
+</tbody></table></div>
+<p>Choose <strong>Connect</strong>.</p>
+<h2 id="your-connections"><a class="anchor" href="#your-connections" aria-hidden="true">#</a>Your connections</h2>
+<p>Each connection shows its name, a status line, an on/off switch, and <strong>×</strong> to remove it.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Connected · n tools</strong></td>
+<td>Running, offering <em>n</em> tools.</td>
+</tr>
+<tr>
+<td><strong>Connecting…</strong></td>
+<td>Starting.</td>
+</tr>
+<tr>
+<td><strong>Off</strong></td>
+<td>Switched off. Its tools are not offered to bots.</td>
+</tr>
+<tr>
+<td><strong>Not started</strong></td>
+<td>ghebot has not tried to start it yet.</td>
+</tr>
+<tr>
+<td>An error message</td>
+<td>It failed to start. See <a href="troubleshooting.html#a-connection-will-not-start">Troubleshooting</a>.</td>
+</tr>
+</tbody></table></div>
+<p>The count at the top of the pane (<strong>n connected</strong>) counts the connections that are running.</p>
+<ul>
+<li><strong>Switch off or on:</strong> use the switch. Only that server restarts or stops.</li>
+<li><strong>Remove:</strong> choose <strong>×</strong>. ghebot asks you to confirm. Its saved token is deleted too.</li>
+<li><strong>Change an HTTP token:</strong> type a new one in its <strong>Token</strong> field and click away from the field. The field says <strong>Saved. Type a new one to replace it.</strong> when a token is stored.</li>
+</ul>
+<p>ghebot starts your connections when it opens and stops them when it quits.</p>
+<h2 id="tokens"><a class="anchor" href="#tokens" aria-hidden="true">#</a>Tokens</h2>
+<p>A <em>token</em> is a secret string a service gives you so that a program can act on your account. HTTP connections send it with each request, as a <code>Bearer</code> token in the <code>Authorization</code> header.</p>
+<ul>
+<li>Tokens are stored in <code>~/.config/agent-desk/settings.json</code>, encrypted with your system keyring when one is available. See <a href="privacy-and-security.html#how-keys-and-tokens-are-stored">Privacy and security</a>.</li>
+<li>A saved token is never shown again in Settings.</li>
+<li>Removing a connection deletes its token.</li>
+<li>Give each token only the access the bot needs. A bot can use every permission the token has, after you approve each call.</li>
+</ul>
+<h2 id="limits"><a class="anchor" href="#limits" aria-hidden="true">#</a>Limits</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Connections</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Connection name</td>
+<td>60 characters</td>
+</tr>
+<tr>
+<td>Arguments for a local program</td>
+<td>20, each up to 300 characters</td>
+</tr>
+<tr>
+<td>Time for a server to start</td>
+<td>90 seconds</td>
+</tr>
+<tr>
+<td>Time for a tool call to answer</td>
+<td>30 seconds</td>
+</tr>
+<tr>
+<td>Text returned to the bot from one call</td>
+<td>20,000 characters</td>
+</tr>
+</tbody></table></div>
+<p>Servers may return pictures or other non-text content. ghebot passes only text to the model and names anything else, for example <code>[image content]</code>.</p>
+<h2 id="every-call-asks-for-approval"><a class="anchor" href="#every-call-asks-for-approval" aria-hidden="true">#</a>Every call asks for approval</h2>
+<p>Connection tools reach outside services with arguments the model wrote. So:</p>
+<ul>
+<li><strong>Every call asks for your approval</strong>, in every permission mode. The prompt reads, for example, <code>Use GitHub: create_issue</code>, and its details show the exact arguments. If the arguments are longer than 4,000 characters, the rest is cut off and the prompt says how many characters are not shown, with advice to deny if you cannot check them.</li>
+<li><strong>There is no &quot;Allow … in this chat&quot;</strong> for connection tools. Each call asks.</li>
+<li><strong>Auto-review rules do not apply</strong> to connection tools.</li>
+<li><strong>Read-only mode refuses them.</strong></li>
+</ul>
+<h2 id="output-is-untrusted"><a class="anchor" href="#output-is-untrusted" aria-hidden="true">#</a>Output is untrusted</h2>
+<p>A connected service can return text written by anyone: an issue comment, a web page, a file. ghebot treats connection output like web pages and command output. Once it is in a chat, identity changes in that chat ask for your approval. See <a href="approvals-and-safety.html#untrusted-content">Approvals and safety</a>.</p>
+<p>In the bot&#39;s tool list, each connection tool is named with an <code>mcp_</code> prefix, the connection&#39;s name and the tool&#39;s name, for example <code>mcp_github_create_issue</code>. Its description starts with the connection&#39;s name in brackets.</p>
+
+<nav class="pager" aria-label="Pages">
+<a href="artifacts-and-library.html">← Artifacts and the library</a>
+<a href="providers.html">Providers →</a>
+</nav>
+</article>
+</div>
+<footer><span>ghebot docs</span><span>generated from docs/guide in the ghebot repo</span></footer>
+</div>
+</body>
+</html>

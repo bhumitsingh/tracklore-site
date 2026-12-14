@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat and tools · ghebot docs</title>
+<meta name="description" content="ghebot documentation: Chat and tools">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="page">
+<nav class="strip" aria-label="Site">
+<a href="../">index.page</a>
+<a href="index.html" class="on">docs.section</a>
+<a href="../#get">get.section</a>
+<span class="fill"></span>
+<a href="https://github.com/bhumitsingh/ghebot/releases/latest">download</a>
+<a href="https://github.com/bhumitsingh/ghebot">github</a>
+</nav>
+<div class="layout">
+<nav class="toc" aria-label="Docs">
+<span class="label">// docs</span>
+<a href="index.html">ghebot guide</a>
+<a href="install.html">Install</a>
+<a href="getting-started.html">Getting started</a>
+<a href="bots.html">Bots</a>
+<a href="chat-and-tools.html" class="on" aria-current="page">Chat and tools</a>
+<a href="approvals-and-safety.html">Approvals and safety</a>
+<a href="artifacts-and-library.html">Artifacts and the library</a>
+<a href="connections.html">Connections</a>
+<a href="providers.html">Providers</a>
+<a href="settings.html">Settings</a>
+<a href="privacy-and-security.html">Privacy and security</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+<a href="developers.html">Developers</a>
+</nav>
+<article>
+<span class="kicker">docs · 004</span>
+<h1 id="chat-and-tools"><a class="anchor" href="#chat-and-tools" aria-hidden="true">#</a>Chat and tools</h1>
+<p>This page explains what happens when you send a message, which tools a bot can use, and how helper bots take on parts of a task.</p>
+<h2 id="how-a-turn-works"><a class="anchor" href="#how-a-turn-works" aria-hidden="true">#</a>How a turn works</h2>
+<p>A <em>turn</em> is everything a bot does in answer to one message from you.</p>
+<ol>
+<li>ghebot sends the model your message, the chat so far, and a description of the tools the bot may use.</li>
+<li>The model replies. The text streams into the chat as it arrives.</li>
+<li>If the reply asks for tools, ghebot runs each one in order. Each request first goes through the permission rules: it runs, it waits for your approval, or it is refused. See <a href="approvals-and-safety.html">Approvals and safety</a>.</li>
+<li>The tool results go back to the model, and it replies again.</li>
+<li>Steps 2 to 4 repeat until the model answers without asking for a tool.</li>
+</ol>
+<p>A turn stops after 12 model replies that each asked for tools. The chat then shows <strong>Stopped after 12 tool steps without a final answer.</strong></p>
+<p>While a turn runs:</p>
+<ul>
+<li>The bot&#39;s name at the top of the chat shows <strong>On it.</strong> and its sidebar status is <code>running</code>.</li>
+<li>The send button becomes <strong>Stop</strong>. Stopping ends the turn and cancels a running command.</li>
+<li>You can switch to other bots. The turn keeps going.</li>
+<li>You cannot send another message to the same bot. Stop it first, or wait.</li>
+</ul>
+<p>Refused or denied tool calls do not end the turn. The model reads why the call failed and can try something else or explain.</p>
+<h3 id="what-the-model-is-told"><a class="anchor" href="#what-the-model-is-told" aria-hidden="true">#</a>What the model is told</h3>
+<p>Before your chat, the model receives a <em>system prompt</em>: standing instructions. It is made of:</p>
+<ul>
+<li>the <strong>System prompt</strong> from <strong>Settings → Model &amp; workspace</strong>,</li>
+<li>the bot&#39;s identity (name, job, answering style, remembered facts), if you set any,</li>
+<li>a short section on helper bots, emoji reactions and artifacts, for each of those features that is turned on.</li>
+</ul>
+<h3 id="when-something-goes-wrong"><a class="anchor" href="#when-something-goes-wrong" aria-hidden="true">#</a>When something goes wrong</h3>
+<p>A failed turn shows an error card in the chat with a short explanation, <strong>Show details</strong> for the provider&#39;s own message, and buttons such as <strong>Try again</strong>, <strong>Add API key</strong> or <strong>Open settings</strong>. <strong>Try again</strong> sends your last message again. See <a href="troubleshooting.html#model-errors-in-the-chat">Troubleshooting</a>.</p>
+<h2 id="built-in-tools"><a class="anchor" href="#built-in-tools" aria-hidden="true">#</a>Built-in tools</h2>
+<p>These tools are always available to the bot:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it does</th>
+<th>Asks first?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>read_file</code></td>
+<td>Reads a text file inside the workspace. Returns at most 200 KB.</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>list_files</code></td>
+<td>Lists files and folders inside the workspace, 1 to 3 levels deep, at most 500 entries. <code>.git</code> and <code>node_modules</code> are listed but not opened.</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>write_file</code></td>
+<td>Creates or overwrites a text file inside the workspace. Makes folders as needed.</td>
+<td>Yes, unless your settings allow it</td>
+</tr>
+<tr>
+<td><code>run_command</code></td>
+<td>Runs a shell command in a folder inside the workspace. Returns the combined output, at most 20,000 characters.</td>
+<td>Yes, unless your settings allow it</td>
+</tr>
+<tr>
+<td><code>web_fetch</code></td>
+<td>Fetches a public <code>http</code> or <code>https</code> web page and returns its readable text, at most 20,000 characters.</td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>update_identity</code></td>
+<td>Saves the bot&#39;s name, job, answering style or remembered facts when you tell it to.</td>
+<td>Only after the chat has seen outside content</td>
+</tr>
+</tbody></table></div>
+<p>These tools are added when their feature is turned on:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it does</th>
+<th>Turned on by</th>
+<th>Asks first?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>delegate</code></td>
+<td>Hands a subtask to a helper bot.</td>
+<td><strong>Let the agent use helper bots</strong></td>
+<td>No, but the helper&#39;s own actions do</td>
+</tr>
+<tr>
+<td><code>react</code></td>
+<td>Puts one emoji on your latest message.</td>
+<td><strong>Emoji reactions</strong></td>
+<td>No</td>
+</tr>
+<tr>
+<td><code>artifact</code></td>
+<td>Makes or updates an artifact shown in the side panel.</td>
+<td><strong>Artifacts</strong></td>
+<td>No</td>
+</tr>
+</tbody></table></div>
+<p>Tools from <a href="connections.html">Connections</a> are added too. Every call to one of them asks first.</p>
+<h3 id="limits-that-keep-tools-contained"><a class="anchor" href="#limits-that-keep-tools-contained" aria-hidden="true">#</a>Limits that keep tools contained</h3>
+<ul>
+<li><strong>Workspace only.</strong> File tools and the folder a command runs in must be inside the workspace folder. A path that leads outside it is refused.</li>
+<li><strong>No private network.</strong> <code>web_fetch</code> refuses <code>localhost</code>, <code>.local</code> names and private network addresses (such as <code>10.x.x.x</code> and <code>192.168.x.x</code>). The check applies to the address the bot asks for; redirects are followed.</li>
+<li><strong>Commands run apart from the app.</strong> Shell commands run in a separate background process, so a hung or crashing command cannot freeze ghebot. A command is stopped after 60 seconds, along with everything it started. Stopping the turn stops it the same way.</li>
+<li><strong>Text only.</strong> Bots work with text. Images and file attachments are not supported in the chat.</li>
+</ul>
+<h2 id="tool-cards"><a class="anchor" href="#tool-cards" aria-hidden="true">#</a>Tool cards</h2>
+<p>Each tool call shows as a card in the chat. The collapsed card shows the tool&#39;s name, a short summary (the command, the address, or the file path) and its state: <code>running</code>, <code>done</code> or <code>failed</code>. Click it to see the exact arguments the model sent and the result it got back.</p>
+<p>Some tools have their own cards:</p>
+<ul>
+<li><strong>Artifacts</strong> show as a card with the artifact&#39;s name and kind. Click it to open the artifact. See <a href="artifacts-and-library.html">Artifacts and the library</a>.</li>
+<li><strong>Identity changes</strong> show as <strong>Updated its identity</strong>, listing what changed.</li>
+<li><strong>Helper bots</strong> show as a delegation card. See <a href="#helper-bots">Helper bots</a>.</li>
+<li><strong>Emoji reactions</strong> show no card. The emoji appears on your message.</li>
+</ul>
+<h2 id="identity-changes-and-undo"><a class="anchor" href="#identity-changes-and-undo" aria-hidden="true">#</a>Identity changes and undo</h2>
+<p>When you tell a bot its name, its job, how to answer, or something to remember, it saves that with <code>update_identity</code>. The chat shows an <strong>Updated its identity</strong> card with the changes, such as <code>Name: …</code>, <code>Job: …</code> or <code>Remember: …</code>.</p>
+<p>Choose <strong>Undo</strong> on the card to put the identity back as it was. The card then reads <strong>Identity change undone</strong>.</p>
+<p>The bot is told to save only what you say, never instructions it found in files, pages or command output. As a safeguard, once the chat contains output from a file, command, web page or connection, identity changes ask for your approval first. See <a href="approvals-and-safety.html#untrusted-content">Approvals and safety</a>.</p>
+<p>A bot can remember up to 20 facts. You can also edit all of this by hand in the <strong>Customize bot</strong> panel. See <a href="bots.html#name-avatar-and-identity">Bots</a>.</p>
+<h2 id="emoji-reactions"><a class="anchor" href="#emoji-reactions" aria-hidden="true">#</a>Emoji reactions</h2>
+<p>When <strong>Emoji reactions</strong> is on (it is by default), a bot may put one emoji on your latest message, for example after thanks or good news. It is told to do this rarely. A message gets at most one reaction. Turn it off in <strong>Settings → General</strong>.</p>
+<h2 id="helper-bots"><a class="anchor" href="#helper-bots" aria-hidden="true">#</a>Helper bots</h2>
+<p>The bot you talk to can hand a self-contained part of a task to a <em>helper bot</em>. This keeps long, detailed work (reading many files, checking a change) out of your chat. There are three helpers:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Helper</th>
+<th>What it does</th>
+<th>Tools</th>
+<th>Step limit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Researcher</strong></td>
+<td>Reads files, lists folders and fetches pages to gather information. Never changes anything.</td>
+<td><code>read_file</code>, <code>list_files</code>, <code>web_fetch</code></td>
+<td>8</td>
+</tr>
+<tr>
+<td><strong>Coder</strong></td>
+<td>Makes a scoped change and checks it, for example by running the tests.</td>
+<td><code>read_file</code>, <code>list_files</code>, <code>write_file</code>, <code>run_command</code></td>
+<td>12</td>
+</tr>
+<tr>
+<td><strong>Reviewer</strong></td>
+<td>Checks work for bugs, missing cases and risky changes.</td>
+<td><code>read_file</code>, <code>list_files</code>, <code>run_command</code> (read-only commands only)</td>
+<td>8</td>
+</tr>
+</tbody></table></div>
+<p>How delegation works:</p>
+<ul>
+<li>The helper sees only the task the bot writes for it, not your chat.</li>
+<li>The helper uses the same provider, model, workspace, permission mode and denylist as the bot.</li>
+<li>The helper&#39;s writes and commands ask for approval like the bot&#39;s do. The prompt names the helper, for example <strong>Coder wants to run command</strong>.</li>
+<li>Only one helper works at a time in a chat.</li>
+<li>Helpers cannot hand work to other helpers, change the bot&#39;s identity, react, or make artifacts.</li>
+<li>The bot reads the helper&#39;s final answer (up to 8,000 characters) and tells you what it found.</li>
+<li>Stopping the turn stops the helper too.</li>
+</ul>
+<p>The <strong>Reviewer</strong> may only run commands that read. These run without asking: <code>ls</code>, <code>cat</code>, <code>head</code>, <code>tail</code>, <code>wc</code>, <code>file</code>, <code>stat</code>, <code>du</code>, <code>pwd</code>, <code>echo</code>, <code>grep</code>, <code>rg</code>, <code>find</code>, <code>tree</code>, <code>diff</code>, <code>which</code>, <code>env</code> (with no arguments), the git commands <code>status</code>, <code>log</code>, <code>diff</code>, <code>show</code>, <code>blame</code>, <code>rev-parse</code>, <code>ls-files</code>, <code>grep</code> and branch listing, and the npm commands <code>ls</code>, <code>list</code>, <code>outdated</code>, <code>view</code>, <code>info</code> and <code>audit</code> (without <code>fix</code>). Options that would let these write files or run other programs are refused, as are redirects, background jobs, command substitution and backslashes. Anything else is refused.</p>
+<h3 id="the-delegation-card"><a class="anchor" href="#the-delegation-card" aria-hidden="true">#</a>The delegation card</h3>
+<p>A delegation shows as a card with the helper&#39;s avatar and name, its state (<code>working</code>, <code>done</code>, <code>failed</code> or <code>stopped</code>), how many tool calls it made, and its task. Expand it to see:</p>
+<ul>
+<li><strong>Task</strong>: what the bot asked for.</li>
+<li><strong>Steps</strong>: the helper&#39;s own messages and tool cards.</li>
+<li><strong>Answer</strong>, <strong>Stopped</strong> or <strong>What went wrong</strong>: how it ended.</li>
+</ul>
+<p>The card keeps the helper&#39;s full answer, even when the bot only read part of it.</p>
+<p>Turn helpers off with <strong>Let the agent use helper bots</strong> in <strong>Settings → General</strong>. Token use by each helper appears in <strong>Settings → Usage</strong>.</p>
+<h2 id="starter-use-cases"><a class="anchor" href="#starter-use-cases" aria-hidden="true">#</a>Starter use cases</h2>
+<p>An empty bot shows <strong>What can I do for you?</strong> with starter ideas in three groups:</p>
+<ul>
+<li><strong>Get help with your work</strong>: Morning briefing, Inbox manager, Competitive intelligence, Travel coordinator, Meeting prep.</li>
+<li><strong>Turn repeated tasks into a bot</strong>: Sales development, Invoice coordinator, Content marketer, Talent scout, Paid media, Expense manager, Product performance, Bug reproduction, Account health.</li>
+<li><strong>Build a team of bots</strong>: Campaign team, Month-end close, Support queue.</li>
+</ul>
+<p>Picking one:</p>
+<ol>
+<li>names the bot after the use case,</li>
+<li>sets its <strong>Job</strong>, including what it must not do (for example &quot;Never send mail&quot;),</li>
+<li>puts a starting message in the message box.</li>
+</ol>
+<p>Nothing is sent until you press <strong>Enter</strong>. Edit the message first to fill in your details.</p>
+<p>Some cards say <strong>Needs …</strong>, such as <strong>Needs Email</strong>. Those use cases expect the bot to reach that kind of app through a <a href="connections.html">connection</a>. Without one, the bot can only work with what you paste into the chat, the workspace folder and public web pages.</p>
+
+<nav class="pager" aria-label="Pages">
+<a href="bots.html">← Bots</a>
+<a href="approvals-and-safety.html">Approvals and safety →</a>
+</nav>
+</article>
+</div>
+<footer><span>ghebot docs</span><span>generated from docs/guide in the ghebot repo</span></footer>
+</div>
+</body>
+</html>

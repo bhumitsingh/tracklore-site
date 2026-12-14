@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bots · ghebot docs</title>
+<meta name="description" content="ghebot documentation: Bots">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="page">
+<nav class="strip" aria-label="Site">
+<a href="../">index.page</a>
+<a href="index.html" class="on">docs.section</a>
+<a href="../#get">get.section</a>
+<span class="fill"></span>
+<a href="https://github.com/bhumitsingh/ghebot/releases/latest">download</a>
+<a href="https://github.com/bhumitsingh/ghebot">github</a>
+</nav>
+<div class="layout">
+<nav class="toc" aria-label="Docs">
+<span class="label">// docs</span>
+<a href="index.html">ghebot guide</a>
+<a href="install.html">Install</a>
+<a href="getting-started.html">Getting started</a>
+<a href="bots.html" class="on" aria-current="page">Bots</a>
+<a href="chat-and-tools.html">Chat and tools</a>
+<a href="approvals-and-safety.html">Approvals and safety</a>
+<a href="artifacts-and-library.html">Artifacts and the library</a>
+<a href="connections.html">Connections</a>
+<a href="providers.html">Providers</a>
+<a href="settings.html">Settings</a>
+<a href="privacy-and-security.html">Privacy and security</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+<a href="developers.html">Developers</a>
+</nav>
+<article>
+<span class="kicker">docs · 003</span>
+<h1 id="bots"><a class="anchor" href="#bots" aria-hidden="true">#</a>Bots</h1>
+<p>A bot is a named assistant with its own chat. Each bot has exactly one chat, so &quot;bot&quot; and &quot;chat&quot; mean the same thing in ghebot. Bots all use the same model provider, workspace folder and permission settings. What makes each one different is its name, avatar, job, answering style, the things it remembers, and its chat history.</p>
+<h2 id="the-sidebar"><a class="anchor" href="#the-sidebar" aria-hidden="true">#</a>The sidebar</h2>
+<p>The sidebar on the left lists your bots in this order:</p>
+<ol>
+<li><strong>Pinned</strong>: bots you pinned.</li>
+<li>Bots that are not in a section, most recently used first.</li>
+<li>Your sections, each with its bots.</li>
+</ol>
+<p>Click a bot to open its chat. You can also press <strong>Enter</strong> on a focused bot.</p>
+<p>Each bot row shows the bot&#39;s avatar, its name and a status line. Hover over a row to see its <strong>Pin bot</strong> and <strong>Delete bot</strong> buttons.</p>
+<h3 id="status-tags"><a class="anchor" href="#status-tags" aria-hidden="true">#</a>Status tags</h3>
+<p>The line under a bot&#39;s name tells you what it is doing:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>NEEDS_YOU (n)</code></td>
+<td>The bot is waiting for you to answer <em>n</em> approval prompts. See <a href="approvals-and-safety.html">Approvals and safety</a>.</td>
+</tr>
+<tr>
+<td><code>running</code></td>
+<td>The bot is working on a reply.</td>
+</tr>
+<tr>
+<td><code>idle</code></td>
+<td>Nothing is happening. Hover over it to see the last message.</td>
+</tr>
+</tbody></table></div>
+<p>Bots run independently. One bot can keep working while you read or chat with another.</p>
+<h3 id="search"><a class="anchor" href="#search" aria-hidden="true">#</a>Search</h3>
+<p>Click the magnifier (<strong>Search bots</strong>) at the top of the sidebar and type. The list keeps the bots whose name or last message contains your text. Sections with no match are hidden while you search. Press <strong>Escape</strong> to clear the search.</p>
+<h3 id="renaming"><a class="anchor" href="#renaming" aria-hidden="true">#</a>Renaming</h3>
+<p>Double-click a bot&#39;s name in the sidebar, type the new name and press <strong>Enter</strong>. Press <strong>Escape</strong> to cancel. Leave the name blank to go back to the automatic name.</p>
+<p>A bot you have not named takes its name from the start of your first message (up to 60 characters). Until then it is called <strong>New bot</strong>.</p>
+<h3 id="pinning"><a class="anchor" href="#pinning" aria-hidden="true">#</a>Pinning</h3>
+<p>Click the pin button on a bot row, or right-click the bot and choose <strong>Pin to top</strong>. Pinned bots appear under <strong>Pinned</strong> at the top of the list. Choose <strong>Unpin</strong> to undo.</p>
+<h3 id="deleting"><a class="anchor" href="#deleting" aria-hidden="true">#</a>Deleting</h3>
+<p>Click the bin button on a bot row, or right-click the bot and choose <strong>Delete bot</strong>. ghebot asks you to confirm. Deleting a bot deletes its chat and its artifacts, and cannot be undone.</p>
+<h3 id="right-click-menu"><a class="anchor" href="#right-click-menu" aria-hidden="true">#</a>Right-click menu</h3>
+<p>Right-click a bot, or press <strong>Shift+F10</strong> or the context-menu key while it is focused, for:</p>
+<ul>
+<li><strong>Rename bot</strong></li>
+<li><strong>Pin to top</strong> or <strong>Unpin</strong></li>
+<li><strong>Move to section</strong>, followed by each of your sections</li>
+<li><strong>New section…</strong>, which makes a section and moves the bot into it</li>
+<li><strong>Remove from section</strong>, when the bot is in one</li>
+<li><strong>Delete bot</strong></li>
+</ul>
+<h2 id="sections"><a class="anchor" href="#sections" aria-hidden="true">#</a>Sections</h2>
+<p>Sections are named groups in the sidebar.</p>
+<ul>
+<li><strong>Make a section:</strong> click <strong>New section</strong> at the bottom of the list. Type its name and press <strong>Enter</strong>.</li>
+<li><strong>Move a bot into a section:</strong> drag the bot onto the section, or use <strong>Move to section</strong> in the bot&#39;s right-click menu. Drag a bot onto the unsectioned part of the list to take it out of its section.</li>
+<li><strong>Collapse or expand:</strong> click the section&#39;s name. ghebot remembers which sections are collapsed.</li>
+<li><strong>Rename:</strong> double-click the section&#39;s name, or choose <strong>Rename section</strong> from its <strong>⋯</strong> menu or right-click menu.</li>
+<li><strong>Delete:</strong> choose <strong>Delete section</strong> from its menu. The bots in it are kept and move out of the section.</li>
+</ul>
+<p>You can have up to 30 sections. A section name can be up to 40 characters. An empty section shows <strong>Drag bots here</strong>.</p>
+<p>A pinned bot shows under <strong>Pinned</strong>, even if it is filed in a section.</p>
+<h2 id="name-avatar-and-identity"><a class="anchor" href="#name-avatar-and-identity" aria-hidden="true">#</a>Name, avatar and identity</h2>
+<p>Click the bot&#39;s name at the top of the chat to open the <strong>Customize bot</strong> panel. You can also press <strong>Ctrl+Shift+,</strong> (comma). Changes save as you make them.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it does</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Bot name</strong></td>
+<td>The bot&#39;s name. Leave it blank to name it after your first message.</td>
+<td>60 characters</td>
+</tr>
+<tr>
+<td><strong>Job</strong></td>
+<td>What the bot is for. Shown above its name at the top of the chat, and given to the model.</td>
+<td>500 characters</td>
+</tr>
+<tr>
+<td><strong>How it answers</strong></td>
+<td>How the bot should reply, for example &quot;Short answers.&quot;</td>
+<td>500 characters</td>
+</tr>
+<tr>
+<td><strong>Remembers</strong></td>
+<td>Facts the bot keeps in mind in this chat. Type one and press <strong>Enter</strong>. Click <strong>×</strong> to forget one.</td>
+<td>20 facts, 200 characters each</td>
+</tr>
+</tbody></table></div>
+<p>You can also just tell the bot, for example &quot;your job is…&quot; or &quot;remember that…&quot;. The bot saves it with its identity tool and shows an <strong>Updated its identity</strong> card with an <strong>Undo</strong> button. See <a href="chat-and-tools.html#identity-changes-and-undo">Chat and tools</a>.</p>
+<p>The identity describes who the bot is. It never changes what the bot is allowed to do.</p>
+<h3 id="avatars"><a class="anchor" href="#avatars" aria-hidden="true">#</a>Avatars</h3>
+<p>The same avatar editor appears in the <strong>New bot</strong> window and the <strong>Customize bot</strong> panel:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Choices</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Bot</strong></td>
+<td>Six animated bot faces: Sprocket, Visor, Cyclops, Boxy, Dome and Pixel.</td>
+</tr>
+<tr>
+<td><strong>Picture</strong></td>
+<td><strong>Upload picture</strong> takes a PNG, JPEG, WebP or GIF file. It is cropped to a square from the centre and shrunk to 160 pixels a side. <strong>Remove</strong> takes it off.</td>
+</tr>
+<tr>
+<td><strong>Color</strong></td>
+<td>Ten background colours. The colour is kept when you change the face.</td>
+</tr>
+<tr>
+<td><strong>Emoji</strong></td>
+<td>Twenty-four emoji, or <strong>Aa</strong> for the first letter of the name.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Reset avatar</strong> goes back to the default look.</p>
+<h3 id="your-profile"><a class="anchor" href="#your-profile" aria-hidden="true">#</a>Your profile</h3>
+<p>Click your name at the bottom of the sidebar and choose <strong>Edit profile</strong> to open <strong>Your profile</strong>. Set a <strong>Display name</strong> (leave it blank to use your computer&#39;s user name) and an avatar. This is how you appear next to your own messages.</p>
+<h2 id="the-tab-strip"><a class="anchor" href="#the-tab-strip" aria-hidden="true">#</a>The tab strip</h2>
+<p>The strip across the top of the window switches between the main views:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>View</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>chat.page</code></td>
+<td>The open bot&#39;s chat.</td>
+</tr>
+<tr>
+<td><code>hive.section</code></td>
+<td>The hive: all your bots on one board.</td>
+</tr>
+<tr>
+<td><code>library.section</code></td>
+<td>Every artifact your bots made. See <a href="artifacts-and-library.html#the-library">Artifacts and the library</a>.</td>
+</tr>
+<tr>
+<td><code>settings.section</code></td>
+<td>Opens Settings. See <a href="settings.html">Settings</a>.</td>
+</tr>
+</tbody></table></div>
+<p>The right end of the strip shows a status line, for example <code>console · 4 bots · 1 running · 1 need you</code>. The &quot;need you&quot; part appears only when a bot is waiting for an approval.</p>
+<h2 id="the-hive"><a class="anchor" href="#the-hive" aria-hidden="true">#</a>The hive</h2>
+<p>The hive shows every bot at once. Open it with the <code>hive.section</code> tab. The header shows how many bots you have.</p>
+<p>It has two views, chosen at the top right.</p>
+<h3 id="honeycomb"><a class="anchor" href="#honeycomb" aria-hidden="true">#</a>Honeycomb</h3>
+<p>Each bot is a hexagon with its avatar, name, status and, if it made any, the number of artifacts.</p>
+<ul>
+<li><strong>Open a bot:</strong> click its hexagon, or press <strong>Enter</strong> on it. This switches to its chat.</li>
+<li><strong>Move a bot:</strong> drag its hexagon. When you let go, it snaps to the nearest free place. ghebot remembers where each bot sits.</li>
+<li><strong>Move around:</strong> drag the empty background.</li>
+<li><strong>Zoom:</strong> use <strong>−</strong> and <strong>+</strong> at the corner. Zoom goes from 60% to 140%. <strong>⊙</strong> (<strong>Reset zoom and position</strong>) goes back to 100% and the centre.</li>
+<li><strong>New bot:</strong> the hexagon marked <strong>New bot</strong> / <strong>Add to hive</strong> opens the <strong>New bot</strong> window.</li>
+</ul>
+<p>A legend shows how many bots are <strong>Running</strong>, <strong>Idle</strong> and <strong>Needs you</strong>.</p>
+<p>New bots take the free place nearest the middle of the hive.</p>
+<h3 id="list"><a class="anchor" href="#list" aria-hidden="true">#</a>List</h3>
+<p>The list shows each bot in a row with its avatar, name, artifact count and status. Click a row to open the bot. The last row, <strong>New bot</strong>, makes a new one.</p>
+<h2 id="keyboard-shortcuts"><a class="anchor" href="#keyboard-shortcuts" aria-hidden="true">#</a>Keyboard shortcuts</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Keys</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Ctrl+,</strong></td>
+<td>Open or close Settings.</td>
+</tr>
+<tr>
+<td><strong>Ctrl+Shift+,</strong></td>
+<td>Open or close <strong>Customize bot</strong> for the open bot.</td>
+</tr>
+<tr>
+<td><strong>Ctrl/Cmd+Shift+Space</strong></td>
+<td>Start or stop voice input. See <a href="providers.html#voice-input">Providers</a>.</td>
+</tr>
+<tr>
+<td><strong>Ctrl+F</strong> (in the library)</td>
+<td>Focus the library search.</td>
+</tr>
+<tr>
+<td><strong>Enter</strong> / <strong>Shift+Enter</strong> (in the message box)</td>
+<td>Send / new line.</td>
+</tr>
+<tr>
+<td><strong>Escape</strong></td>
+<td>Close the open dialog or panel.</td>
+</tr>
+</tbody></table></div>
+
+<nav class="pager" aria-label="Pages">
+<a href="getting-started.html">← Getting started</a>
+<a href="chat-and-tools.html">Chat and tools →</a>
+</nav>
+</article>
+</div>
+<footer><span>ghebot docs</span><span>generated from docs/guide in the ghebot repo</span></footer>
+</div>
+</body>
+</html>

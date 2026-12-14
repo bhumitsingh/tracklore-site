@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artifacts and the library · ghebot docs</title>
+<meta name="description" content="ghebot documentation: Artifacts and the library">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="page">
+<nav class="strip" aria-label="Site">
+<a href="../">index.page</a>
+<a href="index.html" class="on">docs.section</a>
+<a href="../#get">get.section</a>
+<span class="fill"></span>
+<a href="https://github.com/bhumitsingh/ghebot/releases/latest">download</a>
+<a href="https://github.com/bhumitsingh/ghebot">github</a>
+</nav>
+<div class="layout">
+<nav class="toc" aria-label="Docs">
+<span class="label">// docs</span>
+<a href="index.html">ghebot guide</a>
+<a href="install.html">Install</a>
+<a href="getting-started.html">Getting started</a>
+<a href="bots.html">Bots</a>
+<a href="chat-and-tools.html">Chat and tools</a>
+<a href="approvals-and-safety.html">Approvals and safety</a>
+<a href="artifacts-and-library.html" class="on" aria-current="page">Artifacts and the library</a>
+<a href="connections.html">Connections</a>
+<a href="providers.html">Providers</a>
+<a href="settings.html">Settings</a>
+<a href="privacy-and-security.html">Privacy and security</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+<a href="developers.html">Developers</a>
+</nav>
+<article>
+<span class="kicker">docs · 006</span>
+<h1 id="artifacts-and-the-library"><a class="anchor" href="#artifacts-and-the-library" aria-hidden="true">#</a>Artifacts and the library</h1>
+<p>An <em>artifact</em> is something a bot makes for you to look at or keep on its own: a web page, a document, an image, a diagram or a code file. Instead of pasting it into the chat, the bot saves it with the <code>artifact</code> tool, and you view it in a side panel. Every artifact any bot made is also listed in the library.</p>
+<h2 id="kinds-of-artifact"><a class="anchor" href="#kinds-of-artifact" aria-hidden="true">#</a>Kinds of artifact</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Shown as</th>
+<th>What it is</th>
+<th>Saved as</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>html</code></td>
+<td><strong>Page</strong></td>
+<td>A web page. It may use inline scripts and styles.</td>
+<td><code>.html</code></td>
+</tr>
+<tr>
+<td><code>markdown</code></td>
+<td><strong>Document</strong></td>
+<td>Formatted text written in Markdown.</td>
+<td><code>.md</code></td>
+</tr>
+<tr>
+<td><code>svg</code></td>
+<td><strong>Image</strong></td>
+<td>A vector image in SVG.</td>
+<td><code>.svg</code></td>
+</tr>
+<tr>
+<td><code>mermaid</code></td>
+<td><strong>Diagram</strong></td>
+<td>A diagram written in Mermaid, a text format for flowcharts and similar diagrams.</td>
+<td><code>.mmd</code></td>
+</tr>
+<tr>
+<td><code>code</code></td>
+<td><strong>Code</strong></td>
+<td>A code file in a named language, such as Python.</td>
+<td>The language&#39;s usual extension, or <code>.txt</code></td>
+</tr>
+</tbody></table></div>
+<p>Ask for what you want in plain words, for example &quot;make a one-page site for my bakery&quot; or &quot;draw a diagram of the login flow&quot;. The bot decides to use an artifact when the result is meant to be viewed or kept on its own. Short answers and small code snippets stay in the chat.</p>
+<h2 id="versions-and-edits"><a class="anchor" href="#versions-and-edits" aria-hidden="true">#</a>Versions and edits</h2>
+<p>Each artifact has a short id, such as <code>landing-page</code>. When you ask for a change, the bot saves a new version under the same id. Earlier versions are kept.</p>
+<p>To make a change, the bot sends either:</p>
+<ul>
+<li>the whole new content, for a rewrite, or</li>
+<li>a list of edits (1 to 20), each replacing one piece of text that appears exactly once in the latest version.</li>
+</ul>
+<p>If an edit does not apply cleanly, the save fails, the bot is told why, and it can try again.</p>
+<p>Limits:</p>
+<ul>
+<li>Content: up to 200,000 characters.</li>
+<li>Title: up to 80 characters.</li>
+<li>Id: lower-case letters, digits and dashes, up to 48 characters.</li>
+</ul>
+<p>Artifacts are saved inside the bot&#39;s chat. Deleting the bot deletes its artifacts.</p>
+<h2 id="in-the-chat"><a class="anchor" href="#in-the-chat" aria-hidden="true">#</a>In the chat</h2>
+<p>Each save shows a card in the chat with the artifact&#39;s name, kind, the language for code, and the version number when there is more than one (for example <code>Page · v2</code>). While the bot writes, the card says <strong>Writing…</strong>. If the save failed, it says <strong>Not saved:</strong> and the reason.</p>
+<p>Click a card to open that version in the side panel. When a bot makes a new version while you are watching its chat, the panel opens on it by itself.</p>
+<h2 id="the-side-panel"><a class="anchor" href="#the-side-panel" aria-hidden="true">#</a>The side panel</h2>
+<p>The artifact panel sits to the right of the chat. It shares that space with the <strong>Customize bot</strong> panel, so opening one closes the other.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Title, or a drop-down list</td>
+<td>The artifact shown. When the bot made several, pick another from the list.</td>
+</tr>
+<tr>
+<td><strong>Preview</strong></td>
+<td>The rendered artifact, in the sealed viewer.</td>
+</tr>
+<tr>
+<td><strong>Code</strong></td>
+<td>The source text.</td>
+</tr>
+<tr>
+<td>Arrows around <code>v2 / 3</code></td>
+<td><strong>Older version</strong> and <strong>Newer version</strong>. Shown when there is more than one version.</td>
+</tr>
+<tr>
+<td><strong>Copy</strong></td>
+<td>Copies the source text of the version shown.</td>
+</tr>
+<tr>
+<td><strong>Save</strong></td>
+<td>Saves the version shown to a file. The save window suggests a name from the title in your Downloads folder.</td>
+</tr>
+<tr>
+<td><strong>Window</strong></td>
+<td>Opens the version in its own window, still sealed.</td>
+</tr>
+<tr>
+<td><strong>Go to latest</strong></td>
+<td>Shown at the bottom when you are on an older version.</td>
+</tr>
+<tr>
+<td><strong>×</strong> (<strong>Close panel</strong>)</td>
+<td>Closes the panel. <strong>Escape</strong> does the same.</td>
+</tr>
+</tbody></table></div>
+<p>The preview follows the app&#39;s light or dark theme.</p>
+<h2 id="the-sealed-viewer"><a class="anchor" href="#the-sealed-viewer" aria-hidden="true">#</a>The sealed viewer</h2>
+<p>An artifact is content a model wrote, and it might contain anything, including code that tries to send your data somewhere. So ghebot shows artifacts in a sealed viewer. The panel&#39;s footer says <strong>Sealed viewer: no network, no access to ghebot.</strong></p>
+<h3 id="where-artifacts-run"><a class="anchor" href="#where-artifacts-run" aria-hidden="true">#</a>Where artifacts run</h3>
+<ul>
+<li>Artifacts are served from their own address, <code>ghebot-artifact://view</code>, separate from the app. Each view gets a random, temporary address.</li>
+<li>In the side panel and the library, an artifact sits in a sandboxed frame that may run scripts but has its own isolated origin. It cannot reach the app&#39;s page, its storage or its window.</li>
+<li>In its own <strong>Window</strong>, the artifact has no access to Node.js or to ghebot&#39;s internal bridge. It cannot open new windows, navigate to another address, follow redirects or change the window title.</li>
+</ul>
+<h3 id="what-the-viewer-blocks"><a class="anchor" href="#what-the-viewer-blocks" aria-hidden="true">#</a>What the viewer blocks</h3>
+<p>Every artifact page is sent with a Content Security Policy, a set of rules the browser engine enforces. For all kinds:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Blocked</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Network requests</td>
+<td>No loading anything from the internet or your network: no <code>fetch</code>, no external scripts, stylesheets, fonts or images.</td>
+</tr>
+<tr>
+<td>Frames</td>
+<td>No embedded pages.</td>
+</tr>
+<tr>
+<td>Workers</td>
+<td>No background scripts.</td>
+</tr>
+<tr>
+<td>Plugins and embedded objects</td>
+<td>None.</td>
+</tr>
+<tr>
+<td>Forms</td>
+<td>Forms cannot submit anywhere.</td>
+</tr>
+<tr>
+<td>Base address changes</td>
+<td>The page cannot change where its links point.</td>
+</tr>
+</tbody></table></div>
+<p>What is allowed:</p>
+<ul>
+<li>Inline styles.</li>
+<li>Images, fonts, audio and video only from <code>data:</code> or <code>blob:</code> addresses, that is, embedded in the artifact itself.</li>
+</ul>
+<p>Scripts depend on the kind:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Scripts</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Page (<code>html</code>)</td>
+<td>Inline scripts may run. Scripts from other files may not.</td>
+</tr>
+<tr>
+<td>Document, Image, Code</td>
+<td>No scripts at all. Raw HTML inside a Markdown document is kept, but its scripts do not run.</td>
+</tr>
+<tr>
+<td>Diagram (<code>mermaid</code>)</td>
+<td>Only the Mermaid library bundled with ghebot, which draws the diagram in its strict security mode.</td>
+</tr>
+</tbody></table></div>
+<p>Pages are also sent with no referrer and are never cached.</p>
+<p>Because of these rules, a page artifact must contain everything it needs. The bot is told this. If a page looks broken, it may be trying to load something from the internet.</p>
+<h3 id="expired-views"><a class="anchor" href="#expired-views" aria-hidden="true">#</a>Expired views</h3>
+<p>ghebot keeps the 200 most recently rendered views. An older one shows <strong>This artifact view has expired. Open it again.</strong> Open the artifact again from the chat or the library.</p>
+<h2 id="the-library"><a class="anchor" href="#the-library" aria-hidden="true">#</a>The library</h2>
+<p>Open the library with the <code>library.section</code> tab. It lists the latest version of every artifact from every bot, with a count at the top.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Control</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Search (<code>grep artifacts</code>)</td>
+<td>Keeps artifacts whose title, bot name, kind or language contains every word you type. <strong>Ctrl+F</strong> jumps here.</td>
+</tr>
+<tr>
+<td>Tabs</td>
+<td><strong>All</strong>, <strong>Pages</strong>, <strong>Docs</strong>, <strong>Diagrams</strong>, <strong>Images</strong>, <strong>Code</strong>, each with a count.</td>
+</tr>
+<tr>
+<td>Bot filter</td>
+<td><strong>Any bot</strong>, or one bot that made artifacts.</td>
+</tr>
+<tr>
+<td>Sort</td>
+<td><strong>Recently opened</strong> (default), <strong>Recently updated</strong> or <strong>Name</strong>.</td>
+</tr>
+<tr>
+<td><strong>Grid</strong> / <strong>List</strong></td>
+<td>Cards with live previews, or compact rows. ghebot remembers your choice.</td>
+</tr>
+</tbody></table></div>
+<p>Each card shows the kind, language, version number, title, the bot that made it, and when you last opened it (<strong>Opened 5m ago</strong>) or when it changed (<strong>Updated 2h ago</strong>). Grid previews are live, sealed views; code shows its first lines as text.</p>
+<p>Click an artifact to open its bot&#39;s chat with the artifact in the side panel.</p>
+<h3 id="make-something-new"><a class="anchor" href="#make-something-new" aria-hidden="true">#</a>Make something new</h3>
+<p>The <strong>Make something new</strong> row has one tile per kind: <strong>Page</strong>, <strong>Document</strong>, <strong>Diagram</strong>, <strong>Image</strong> and <strong>Code</strong>. A tile:</p>
+<ol>
+<li>makes a new bot named after the kind, such as <strong>New page</strong>,</li>
+<li>opens its chat,</li>
+<li>puts the start of a request in the message box, such as <code>Make a web page that </code>.</li>
+</ol>
+<p>Finish the sentence and press <strong>Enter</strong>.</p>
+<h2 id="the-artifacts-setting"><a class="anchor" href="#the-artifacts-setting" aria-hidden="true">#</a>The Artifacts setting</h2>
+<p><strong>Settings → General → Artifacts</strong> is on by default. When it is off, bots are not given the <code>artifact</code> tool or told about artifacts, so they answer in the chat instead. Artifacts made earlier stay in their chats and in the library.</p>
+
+<nav class="pager" aria-label="Pages">
+<a href="approvals-and-safety.html">← Approvals and safety</a>
+<a href="connections.html">Connections →</a>
+</nav>
+</article>
+</div>
+<footer><span>ghebot docs</span><span>generated from docs/guide in the ghebot repo</span></footer>
+</div>
+</body>
+</html>

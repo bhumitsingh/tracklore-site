@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy and security · ghebot docs</title>
+<meta name="description" content="ghebot documentation: Privacy and security">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<div class="page">
+<nav class="strip" aria-label="Site">
+<a href="../">index.page</a>
+<a href="index.html" class="on">docs.section</a>
+<a href="../#get">get.section</a>
+<span class="fill"></span>
+<a href="https://github.com/bhumitsingh/ghebot/releases/latest">download</a>
+<a href="https://github.com/bhumitsingh/ghebot">github</a>
+</nav>
+<div class="layout">
+<nav class="toc" aria-label="Docs">
+<span class="label">// docs</span>
+<a href="index.html">ghebot guide</a>
+<a href="install.html">Install</a>
+<a href="getting-started.html">Getting started</a>
+<a href="bots.html">Bots</a>
+<a href="chat-and-tools.html">Chat and tools</a>
+<a href="approvals-and-safety.html">Approvals and safety</a>
+<a href="artifacts-and-library.html">Artifacts and the library</a>
+<a href="connections.html">Connections</a>
+<a href="providers.html">Providers</a>
+<a href="settings.html">Settings</a>
+<a href="privacy-and-security.html" class="on" aria-current="page">Privacy and security</a>
+<a href="troubleshooting.html">Troubleshooting</a>
+<a href="developers.html">Developers</a>
+</nav>
+<article>
+<span class="kicker">docs · 010</span>
+<h1 id="privacy-and-security"><a class="anchor" href="#privacy-and-security" aria-hidden="true">#</a>Privacy and security</h1>
+<p>This page explains what ghebot keeps on your computer, what it sends elsewhere, and how it protects your keys and your system.</p>
+<h2 id="what-stays-on-your-computer"><a class="anchor" href="#what-stays-on-your-computer" aria-hidden="true">#</a>What stays on your computer</h2>
+<p>Everything ghebot saves is in <code>~/.config/agent-desk</code>:</p>
+<ul>
+<li>your bots, their chats, tool results and artifacts (<code>conversations.json</code>),</li>
+<li>sidebar sections (<code>sections.json</code>),</li>
+<li>settings, including encrypted API keys and connection tokens (<code>settings.json</code>),</li>
+<li>Vault secrets, encrypted (<code>vault.json</code>),</li>
+<li>your signed-in session, with the token encrypted (<code>session.json</code>),</li>
+<li>accounts for the built-in sign-in server (<code>accounts.sqlite</code>).</li>
+</ul>
+<p>ghebot writes its JSON files with permissions that let only your user account read them. ghebot has no cloud copy of your data. Signing in does not upload your bots: they belong to this computer.</p>
+<h2 id="what-leaves-your-computer"><a class="anchor" href="#what-leaves-your-computer" aria-hidden="true">#</a>What leaves your computer</h2>
+<h3 id="to-your-model-provider"><a class="anchor" href="#to-your-model-provider" aria-hidden="true">#</a>To your model provider</h3>
+<p>Each time a bot takes a step, ghebot sends the provider:</p>
+<ul>
+<li>the system prompt: your <strong>System prompt</strong> setting, the bot&#39;s name, job, style and remembered facts, and short instructions for the features you have on,</li>
+<li>the bot&#39;s whole chat so far: your messages, its replies, and every tool result in it. That includes file contents it read, command output, web page text, and connection output,</li>
+<li>the list of tools the bot may use, with their descriptions, including tools from your connections,</li>
+<li>your API key, so the provider knows the request is yours.</li>
+</ul>
+<p>When a bot hands a task to a helper, the helper&#39;s requests carry the task, the helper&#39;s instructions (including the workspace folder path) and the helper&#39;s own tool results. The helper&#39;s full history is kept in the chat but is not sent to the main bot&#39;s model. Only its final answer is.</p>
+<p>With voice input, the recording goes to the same provider for transcription.</p>
+<p>Anything a bot reads can end up at the provider. Choose your workspace folder with that in mind, and check your provider&#39;s own policy on how it uses what you send.</p>
+<h3 id="to-web-pages-and-connected-services"><a class="anchor" href="#to-web-pages-and-connected-services" aria-hidden="true">#</a>To web pages and connected services</h3>
+<ul>
+<li><code>web_fetch</code> requests the address the bot chose, from your computer.</li>
+<li>HTTP connections receive the tool arguments the bot wrote, after you approve each call, and your token for that connection.</li>
+<li>Local connections are programs on your computer. They can do whatever their own code does, within what you approve.</li>
+</ul>
+<h3 id="to-the-sign-in-server"><a class="anchor" href="#to-the-sign-in-server" aria-hidden="true">#</a>To the sign-in server</h3>
+<p>Your email and password go to the sign-in server when you sign in or sign up. By default that server runs inside ghebot at <code>http://127.0.0.1:8787</code>, so nothing leaves your computer. If you set <code>GHEBOT_SERVER</code> to another address, they go there. Use <code>https://</code> for any server that is not on your computer.</p>
+<h2 id="how-keys-and-tokens-are-stored"><a class="anchor" href="#how-keys-and-tokens-are-stored" aria-hidden="true">#</a>How keys and tokens are stored</h2>
+<p>API keys, connection tokens, Vault secrets and the session token are encrypted with Electron&#39;s safeStorage. On Linux, safeStorage protects them with a key held by your system keyring, the desktop&#39;s password store (such as GNOME Keyring or KWallet). The encrypted value is saved in the file; the key to unlock it stays in the keyring.</p>
+<ul>
+<li>Keys and tokens are decrypted only in ghebot&#39;s main process, the part of the app that is not a web page. The window you see only learns whether a key is saved, never the key itself.</li>
+<li>Saved keys, tokens and secrets are never shown again in Settings.</li>
+<li>If no keyring is available, safeStorage cannot encrypt. ghebot then stores these values only base64-encoded, which anyone who can read the file can reverse. Such values start with <code>plain:</code> in the file; encrypted ones start with <code>enc:</code>. If you use ghebot on a system with no keyring, protect <code>~/.config/agent-desk</code> accordingly.</li>
+<li>The keyring entry is tied to the data folder&#39;s location, which is why ghebot keeps the <code>agent-desk</code> folder name from its earlier name.</li>
+</ul>
+<h2 id="the-local-sign-in-server"><a class="anchor" href="#the-local-sign-in-server" aria-hidden="true">#</a>The local sign-in server</h2>
+<p>The sign-in server is a small web server that runs inside ghebot. Its code is in the <code>server/</code> folder of the source.</p>
+<ul>
+<li>It listens only on <code>127.0.0.1</code>, port <code>8787</code>, so other computers cannot reach it.</li>
+<li>Accounts are stored in an SQLite database, <code>accounts.sqlite</code>.</li>
+<li>Passwords are hashed with scrypt, a slow hashing method that makes guessing expensive, with a random salt per password. The password itself is never stored.</li>
+<li>A wrong password and an unknown email take about the same time to answer, so the answer does not reveal whether an account exists.</li>
+<li>Session tokens are random. The server stores only a SHA-256 hash of each token, so a copy of the database does not contain usable tokens. Sessions on the server last 30 days.</li>
+<li>After 20 sign-in or sign-up attempts for one email within 15 minutes, the server refuses more for a while.</li>
+<li>Requests over 16 KB are refused.</li>
+</ul>
+<p>If another copy of ghebot already runs the sign-in server on that port, a second copy uses it rather than starting its own.</p>
+<h2 id="protections-around-tools"><a class="anchor" href="#protections-around-tools" aria-hidden="true">#</a>Protections around tools</h2>
+<ul>
+<li>File tools work only inside the workspace folder.</li>
+<li>Writes, commands and connection tools ask for approval unless you choose otherwise. Some commands are always refused.</li>
+<li>Shell commands run in a separate process with a 60-second limit.</li>
+<li><code>web_fetch</code> refuses to fetch an address on <code>localhost</code> or a private network.</li>
+<li>Text from files, commands, web pages and connections is treated as untrusted.</li>
+</ul>
+<p>Details are in <a href="approvals-and-safety.html">Approvals and safety</a>.</p>
+<h2 id="the-app-window"><a class="anchor" href="#the-app-window" aria-hidden="true">#</a>The app window</h2>
+<ul>
+<li>The ghebot window is sandboxed: its web page has no direct access to Node.js or your files. It can only call the specific actions the app offers. See <a href="developers.html#the-ipc-surface">Developers</a>.</li>
+<li>Links to <code>https://</code> addresses open in your web browser. Other new windows are blocked.</li>
+</ul>
+<h2 id="the-sealed-artifact-viewer"><a class="anchor" href="#the-sealed-artifact-viewer" aria-hidden="true">#</a>The sealed artifact viewer</h2>
+<p>Pages, documents, images, diagrams and code files that bots make are shown in a sealed viewer:</p>
+<ul>
+<li>on their own address, separate from the app,</li>
+<li>in a sandboxed frame or a window with no access to Node.js or the app,</li>
+<li>with a Content Security Policy that blocks every network request, frames, workers, plugins and form submissions.</li>
+</ul>
+<p>So an artifact cannot send your data anywhere or reach ghebot. The full list is in <a href="artifacts-and-library.html#the-sealed-viewer">Artifacts and the library</a>.</p>
+
+<nav class="pager" aria-label="Pages">
+<a href="settings.html">← Settings</a>
+<a href="troubleshooting.html">Troubleshooting →</a>
+</nav>
+</article>
+</div>
+<footer><span>ghebot docs</span><span>generated from docs/guide in the ghebot repo</span></footer>
+</div>
+</body>
+</html>
